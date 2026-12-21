@@ -814,13 +814,12 @@
     // 1. 공통 Firebase 설정 & 관리자 이메일
     // =========================================================================
     const SHARED_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyChcjFxKc6evxOatqZb56mXWp_fe2nOmlI",
-  authDomain: "substitute-f26d1.firebaseapp.com",
-  projectId: "substitute-f26d1",
-  storageBucket: "substitute-f26d1.firebasestorage.app",
-  messagingSenderId: "194783258115",
-  appId: "1:194783258115:web:374577e589f0668e28d036",
-  measurementId: "G-VNJB2NPJVW"
+  apiKey: "AIzaSyAQRN54cJpf1cgy3vw2xY0np2AwNLSp324",
+  authDomain: "gb-school-log.firebaseapp.com",
+  projectId: "gb-school-log",
+  storageBucket: "gb-school-log.firebasestorage.app",
+  messagingSenderId: "1040664405258",
+  appId: "1:1040664405258:web:7164f4ae3df8e9cb9046f3"
     };
     const SCHOOL_LOG_FIREBASE_CONFIG = SHARED_FIREBASE_CONFIG;
     const SUB_BOARD_FIREBASE_CONFIG = SHARED_FIREBASE_CONFIG;
@@ -1341,6 +1340,16 @@
         const cloud = await loadSchoolLogFirebase();
         const { doc, collection, onSnapshot } = cloud.modules.fsMod;
         const pid = SCHOOL_LOG_FIREBASE_CONFIG.projectId;
+        const handleMissingDb = (err) => {
+          const msg = String(err?.message || '');
+          if (err?.code === 'not-found' || msg.includes('does not exist')) {
+            stopCloudSync();
+            updateCloudSyncBadge('local', '기기 저장 (DB 미생성)');
+            showToast('Firestore (default) 데이터베이스가 아직 생성되지 않았습니다. 기기 저장 모드로 동작합니다.', 'warning');
+            return true;
+          }
+          return false;
+        };
 
         // 1) 핵심 교무일지 데이터 실시간 수신
         const unsubCore = onSnapshot(
@@ -1382,6 +1391,7 @@
             updateCloudSyncBadge('synced', '실시간 동기화');
           },
           err => {
+            if (handleMissingDb(err)) return;
             console.error('school_log_state 수신 오류:', err);
             updateCloudSyncBadge('error', '수신 오류');
           }
@@ -1397,7 +1407,10 @@
             saveLocalData();
             renderAll();
           },
-          err => console.error('school_log_memos 수신 오류:', err)
+          err => {
+            if (handleMissingDb(err)) return;
+            console.error('school_log_memos 수신 오류:', err);
+          }
         );
 
         // 2-1) 학생생활지도 실시간 수신
@@ -1412,6 +1425,7 @@
             renderAll();
           },
           err => {
+            if (handleMissingDb(err)) return;
             if (err?.code === 'permission-denied') {
               guidanceCollectionAvailable = false;
               return;
@@ -1436,7 +1450,10 @@
             try { popupFrame?.contentWindow?.postMessage(msg, '*'); } catch (_) {}
             try { guestFrame?.contentWindow?.postMessage(msg, '*'); } catch (_) {}
           },
-          err => console.error('school_sub_events 수신 오류:', err)
+          err => {
+            if (handleMissingDb(err)) return;
+            console.error('school_sub_events 수신 오류:', err);
+          }
         );
 
         cloudUnsubscribers = [unsubCore, unsubMemos, unsubGuidances, unsubSubBoard];
@@ -1551,8 +1568,22 @@
           document.getElementById('authGatePassword').value = '';
           enterAppShell(isAdm);
           showToast(isAdm ? '관리자 계정으로 로그인했습니다.' : '일반 열람 모드로 로그인했습니다.', 'success');
-        } catch (_) {
-          showAuthError('관리자 비밀번호가 올바르지 않습니다.');
+        } catch (err) {
+          console.error('관리자 로그인 오류:', err);
+          const code = err?.code || '';
+          if (code === 'auth/wrong-password' || code === 'auth/invalid-credential') {
+            showAuthError(`비밀번호 또는 계정이 일치하지 않습니다. (${code}) — Firebase Users에 ${adminEmail} 계정이 등록되어 있는지 확인하세요.`);
+          } else if (code === 'auth/user-not-found') {
+            showAuthError(`등록되지 않은 관리자 이메일입니다: ${adminEmail} (${code})`);
+          } else if (code === 'auth/operation-not-allowed') {
+            showAuthError(`Firebase 콘솔에서 이메일/비밀번호 로그인이 꺼져 있습니다. (${code})`);
+          } else if (code === 'auth/too-many-requests') {
+            showAuthError(`로그인 시도가 너무 많습니다. 잠시 후 다시 시도해 주세요. (${code})`);
+          } else if (code === 'auth/network-request-failed') {
+            showAuthError(`네트워크 오류가 발생했습니다. 인터넷 연결 또는 미리보기 환경 제한을 확인해 주세요. (${code})`);
+          } else {
+            showAuthError(`로그인 실패: ${code || err?.message || '알 수 없는 오류'}`);
+          }
         }
         return;
       }
@@ -3414,11 +3445,8 @@
           onAuthStateChanged(cloud.auth, user => {
             if (user && isAdminEmail(user.email)) {
               enterAppShell(true);
-            } else if (!document.getElementById('appShell').classList.contains('hidden')) {
-              enterAppShell(false);
             } else {
-              setupAuthGateUI();
-              document.getElementById('authGateOverlay').classList.remove('hidden');
+              enterAppShell(false);
             }
           });
           return;
@@ -3431,8 +3459,7 @@
       if (safeGetStorage(sessionStorage, SESSION_UNLOCK_KEY, '') === '1') {
         enterAppShell(true);
       } else {
-        setupAuthGateUI();
-        document.getElementById('authGateOverlay').classList.remove('hidden');
+        enterAppShell(false);
       }
     }
 
