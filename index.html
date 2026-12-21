@@ -814,12 +814,12 @@
     // 1. 공통 Firebase 설정 & 관리자 이메일
     // =========================================================================
     const SHARED_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyAQRN54cJpf1cgy3vw2xY0np2AwNLSp324",
-  authDomain: "gb-school-log.firebaseapp.com",
-  projectId: "gb-school-log",
-  storageBucket: "gb-school-log.firebasestorage.app",
-  messagingSenderId: "1040664405258",
-  appId: "1:1040664405258:web:7164f4ae3df8e9cb9046f3"
+      apiKey: "AIzaSyAQRN54cJpf1cgy3vw2xY0np2AwNLSp324",
+      authDomain: "gb-school-log.firebaseapp.com",
+      projectId: "gb-school-log",
+      storageBucket: "gb-school-log.firebasestorage.app",
+      messagingSenderId: "1040664405258",
+      appId: "1:1040664405258:web:7164f4ae3df8e9cb9046f3"
     };
     const SCHOOL_LOG_FIREBASE_CONFIG = SHARED_FIREBASE_CONFIG;
     const SUB_BOARD_FIREBASE_CONFIG = SHARED_FIREBASE_CONFIG;
@@ -1197,13 +1197,23 @@
       saveLocalData();
       if (!isFirebaseConfigured(SCHOOL_LOG_FIREBASE_CONFIG) || !state.isAdmin) return;
       try {
-        updateCloudSyncBadge('syncing', '삭제 중...');
         const cloud = await loadSchoolLogFirebase();
+        // Firebase에 실제 관리자 계정으로 로그인되지 않은 상태(미리보기 체험 등)에서는 원격 삭제를 건너뜁니다.
+        if (!cloud?.auth?.currentUser) {
+          updateCloudSyncBadge('local', '기기 저장 (체험 모드)');
+          return;
+        }
+        updateCloudSyncBadge('syncing', '삭제 중...');
         const { doc, deleteDoc } = cloud.modules.fsMod;
         const ref = doc(cloud.db, 'artifacts', SCHOOL_LOG_FIREBASE_CONFIG.projectId, 'public', 'data', 'school_log_memos', memoId);
         await deleteDoc(ref);
         updateCloudSyncBadge('synced', '실시간 동기화');
       } catch (err) {
+        if (err?.code === 'permission-denied') {
+          updateCloudSyncBadge('error', '권한 오류');
+          showToast('Firestore 보안 규칙에 전달사항 삭제 권한이 없습니다.', 'warning');
+          return;
+        }
         console.error('전달사항 Firestore 삭제 오류:', err);
         updateCloudSyncBadge('error', '동기화 오류');
       }
@@ -1579,6 +1589,8 @@
             showAuthError(`Firebase 콘솔에서 이메일/비밀번호 로그인이 꺼져 있습니다. (${code})`);
           } else if (code === 'auth/too-many-requests') {
             showAuthError(`로그인 시도가 너무 많습니다. 잠시 후 다시 시도해 주세요. (${code})`);
+          } else if (code === 'auth/permission-denied-on-the-service') {
+            showAuthError(`API 키의 웹사이트 제한사항 때문에 현재 주소에서는 로그인이 차단되었습니다. (${code}) — 실제 배포 주소(yeongq.github.io)에서 테스트하거나, 아래 '미리보기 바로 체험' 버튼을 이용해 주세요.`);
           } else if (code === 'auth/network-request-failed') {
             showAuthError(`네트워크 오류가 발생했습니다. 인터넷 연결 또는 미리보기 환경 제한을 확인해 주세요. (${code})`);
           } else {
