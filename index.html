@@ -17,6 +17,8 @@
   <style>
     body {
       font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f5f5f7;
+      color: #1d1d1f;
     }
     @media print {
       .no-print { display: none !important; }
@@ -36,13 +38,15 @@
     .nl-footer { font-size: 12px; line-height: 1.6; white-space: pre-line; margin: 0; color: #475569; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen overflow-x-hidden">
+<body class="bg-[#f5f5f7] text-[#1d1d1f] min-h-screen overflow-x-hidden antialiased">
 
   <!-- ==================== 1. 로그인 / 보안 게이트 오버레이 ==================== -->
   <div id="authGateOverlay" class="fixed inset-0 z-[90] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden my-auto">
       <div class="px-6 pt-7 pb-5 bg-gradient-to-br from-indigo-600 to-blue-600 text-white text-center">
-        <div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 mx-auto flex items-center justify-center mb-3 text-2xl">📘</div>
+        <div class="w-14 h-14 rounded-2xl bg-white border border-white/25 mx-auto flex items-center justify-center mb-3 p-1.5 shadow-sm overflow-hidden">
+          <img src="logo.png" alt="금반 로고" class="w-full h-full object-contain" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='logo.jpg';}else if(this.dataset.f==='1'){this.dataset.f='2';this.src='logo.svg';}else{this.onerror=null;this.parentElement.textContent='📘';}" />
+        </div>
         <h1 class="text-xl font-extrabold tracking-tight">스마트 교무일지</h1>
         <p class="text-xs text-indigo-100 mt-1">관리자 비밀번호로 로그인하거나 일반 열람 모드로 입장하세요.</p>
       </div>
@@ -180,10 +184,12 @@
   <!-- ==================== 5. 메인 앱 셸 ==================== -->
   <div id="appShell" class="hidden min-h-screen flex flex-col">
     <!-- 상단 헤더 -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-black/[0.06] no-print">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-sm shrink-0 text-lg">📘</div>
+          <div class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm shrink-0 p-1 overflow-hidden">
+            <img src="logo.png" alt="금반 로고" class="w-full h-full object-contain" onerror="this.onerror=null;this.parentElement.textContent='📘';" />
+          </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">스마트 교무일지</h1>
@@ -200,8 +206,8 @@
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button id="btnOpenSearchBar" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer" title="검색">🔍 <span class="hidden sm:inline">검색</span></button>
-          <button id="btnAdminLoginHeader" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm cursor-pointer">관리자 로그인</button>
-          <button id="btnLogout" type="button" class="hidden px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 text-xs font-bold cursor-pointer">로그아웃</button>
+          <button id="btnAdminLoginHeader" type="button" class="px-3 py-1.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs font-semibold shadow-sm cursor-pointer transition">관리자 로그인</button>
+          <button id="btnLogout" type="button" class="hidden px-2.5 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-rose-50 hover:text-rose-600 text-[#1d1d1f] text-xs font-semibold cursor-pointer transition">로그아웃</button>
         </div>
       </div>
 
@@ -245,80 +251,83 @@
       <section class="lg:col-span-8 space-y-4">
         <!-- 일간 보기 -->
         <div id="dayViewSection" class="space-y-4">
-          <!-- 일과운영 카드 -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <!-- 일과운영 카드 (Apple White + Apple Blue #0071E3) -->
+          <div class="bg-white rounded-3xl border border-black/[0.06] shadow-[0_2px_12px_rgba(0,0,0,0.03)] p-5 space-y-3.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <h2 class="text-sm font-extrabold text-slate-900">일과운영</h2>
-                <span id="dayEventCountBadge" class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">0건</span>
+                <span class="w-2 h-2 rounded-full bg-[#0071e3]"></span>
+                <h2 class="text-sm font-bold text-[#1d1d1f] tracking-tight">일과운영</h2>
+                <span id="dayEventCountBadge" class="px-2 py-0.5 rounded-full bg-[#0071e3]/10 text-[#0071e3] text-[11px] font-semibold">0건</span>
               </div>
               <div class="flex items-center gap-1.5">
-                <button id="btnOpenFixedEvent" type="button" class="hidden px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-bold cursor-pointer">고정값</button>
-                <button id="btnAddEventCard" type="button" class="hidden px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">+ 추가</button>
+                <button id="btnAddEventCard" type="button" class="hidden px-3 py-1 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs font-semibold cursor-pointer transition">+ 추가</button>
               </div>
             </div>
             <div id="eventListContainer" class="space-y-2"></div>
           </div>
 
-          <!-- 출장 · 보결 현황 카드 -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-sm font-extrabold text-slate-900">출장 · 보결 현황</h2>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <button id="btnOpenSubBoardImport" type="button" class="hidden px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer">↻ 출장·보결 동기화</button>
-                <button id="btnOpenSubBoardPopup" type="button" class="hidden px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold cursor-pointer">보결·출장 현황 보드</button>
-                <button id="btnOpenSubBoardGuestLink" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold cursor-pointer">🔗 외부 입력 링크</button>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-extrabold text-slate-700">출장 · 연수</span>
-                  <button id="btnAddTrip" type="button" class="hidden px-2 py-0.5 rounded-md bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-bold cursor-pointer">+ 추가</button>
-                </div>
-                <div id="tripListContainer" class="space-y-1.5"></div>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-extrabold text-slate-700">보결</span>
-                  <button id="btnAddSub" type="button" class="hidden px-2 py-0.5 rounded-md bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-bold cursor-pointer">+ 추가</button>
-                </div>
-                <div id="subListContainer" class="space-y-1.5"></div>
-              </div>
-            </div>
-          </div>
-
           <!-- 전달사항 / 학생생활지도 나란히 배치 -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- 전달사항 -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+            <!-- 전달사항 (Apple White + Apple Orange #F56300) -->
+            <div class="bg-white rounded-3xl border border-black/[0.06] shadow-[0_2px_12px_rgba(0,0,0,0.03)] p-5 space-y-3.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">
-                  <h2 class="text-sm font-extrabold text-slate-900">전달사항</h2>
-                  <span id="dayMemoCountBadge" class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[11px] font-bold">0건</span>
+                  <span class="w-2 h-2 rounded-full bg-[#f56300]"></span>
+                  <h2 class="text-sm font-bold text-[#1d1d1f] tracking-tight">전달사항</h2>
+                  <span id="dayMemoCountBadge" class="px-2 py-0.5 rounded-full bg-[#f56300]/10 text-[#c94e00] text-[11px] font-semibold">0건</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <button id="btnOpenMemoShareModal" type="button" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-[11px] font-bold cursor-pointer">🔗 외부 입력 링크</button>
-                  <button id="btnOpenFixedMemo" type="button" class="hidden px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-bold cursor-pointer">고정값</button>
-                  <button id="btnAddMemo" type="button" class="hidden px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold cursor-pointer">+ 추가</button>
+                  <button id="btnOpenMemoShareModal" type="button" class="px-2.5 py-1 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-[11px] font-semibold cursor-pointer transition">🔗 외부 입력 링크</button>
+                  <button id="btnAddMemo" type="button" class="hidden px-2.5 py-1 rounded-full bg-[#f56300] hover:bg-[#e05a00] text-white text-[11px] font-semibold cursor-pointer transition">+ 추가</button>
                 </div>
               </div>
               <div id="memoListContainer" class="space-y-2"></div>
             </div>
-            <!-- 학생생활지도 -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+            <!-- 학생생활지도 (Apple White + Apple Purple #5856D6) -->
+            <div class="bg-white rounded-3xl border border-black/[0.06] shadow-[0_2px_12px_rgba(0,0,0,0.03)] p-5 space-y-3.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">
-                  <h2 class="text-sm font-extrabold text-slate-900">학생생활지도</h2>
-                  <span id="dayGuidanceCountBadge" class="px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 text-[11px] font-bold">0건</span>
+                  <span class="w-2 h-2 rounded-full bg-[#5856d6]"></span>
+                  <h2 class="text-sm font-bold text-[#1d1d1f] tracking-tight">학생생활지도</h2>
+                  <span id="dayGuidanceCountBadge" class="px-2 py-0.5 rounded-full bg-[#5856d6]/10 text-[#5856d6] text-[11px] font-semibold">0건</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <button id="btnOpenGuidanceShareModal" type="button" class="px-2 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-[11px] font-bold cursor-pointer">🔗 외부 입력 링크</button>
-                  <button id="btnOpenFixedGuidance" type="button" class="hidden px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-bold cursor-pointer">고정값</button>
-                  <button id="btnAddGuidance" type="button" class="hidden px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-bold cursor-pointer">+ 추가</button>
+                  <button id="btnOpenGuidanceShareModal" type="button" class="px-2.5 py-1 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-[11px] font-semibold cursor-pointer transition">🔗 외부 입력 링크</button>
+                  <button id="btnAddGuidance" type="button" class="hidden px-2.5 py-1 rounded-full bg-[#5856d6] hover:bg-[#4b49c6] text-white text-[11px] font-semibold cursor-pointer transition">+ 추가</button>
                 </div>
               </div>
               <div id="guidanceListContainer" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- 출장 · 보결 현황 카드 (Apple White + Apple Teal/Green) -->
+          <div class="bg-white rounded-3xl border border-black/[0.06] shadow-[0_2px_12px_rgba(0,0,0,0.03)] p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#34c759]"></span>
+                <h2 class="text-sm font-bold text-[#1d1d1f] tracking-tight">출장 · 보결 현황</h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btnOpenSubBoardImport" type="button" class="hidden px-2.5 py-1 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-[11px] font-semibold cursor-pointer transition">↻ 출장·보결 동기화</button>
+                <button id="btnOpenSubBoardPopup" type="button" class="hidden px-2.5 py-1 rounded-full bg-[#0071e3]/10 hover:bg-[#0071e3]/20 text-[#0071e3] text-[11px] font-semibold cursor-pointer transition">보결·출장 현황 보드</button>
+                <button id="btnOpenSubBoardGuestLink" type="button" class="px-2.5 py-1 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-[11px] font-semibold cursor-pointer transition">🔗 외부 입력 링크</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-[#f5f5f7] border border-black/[0.04] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#1d1d1f]">출장 · 연수</span>
+                  <button id="btnAddTrip" type="button" class="hidden px-2.5 py-0.5 rounded-full bg-white border border-black/[0.08] hover:bg-slate-50 text-[11px] font-semibold cursor-pointer">+ 추가</button>
+                </div>
+                <div id="tripListContainer" class="space-y-1.5"></div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#f5f5f7] border border-black/[0.04] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#1d1d1f]">보결</span>
+                  <button id="btnAddSub" type="button" class="hidden px-2.5 py-0.5 rounded-full bg-white border border-black/[0.08] hover:bg-slate-50 text-[11px] font-semibold cursor-pointer">+ 추가</button>
+                </div>
+                <div id="subListContainer" class="space-y-1.5"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -380,6 +389,11 @@
       </aside>
     </main>
 
+    <!-- 하단 Copyright 푸터 -->
+    <footer class="mt-auto border-t border-slate-200 bg-white/80 py-3 px-4 text-center text-[11px] text-slate-500 no-print">
+      <p>© 2026 스마트 교무일지 · YoungQ. All rights reserved.</p>
+    </footer>
+
     <!-- 모바일 빠른 등록 FAB (관리자 전용) -->
     <button id="btnMobileFab" type="button" class="hidden lg:hidden fixed bottom-5 right-5 z-20 w-12 h-12 rounded-full bg-indigo-600 text-white shadow-lg text-2xl font-bold flex items-center justify-center cursor-pointer">+</button>
   </div>
@@ -396,43 +410,96 @@
         <input id="eventIdInput" type="hidden" />
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">날짜 <span class="text-rose-500">*</span></label>
+            <label for="eventDateInput" class="block text-xs font-bold text-slate-700 mb-1">시작일 <span class="text-rose-500">*</span></label>
             <input id="eventDateInput" type="date" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">분류</label>
-            <select id="eventCategoryInput" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl">
-              <option value="교육활동">교육활동</option>
-              <option value="교무행정">교무행정</option>
-              <option value="기타">기타</option>
-            </select>
+            <label for="eventEndDateInput" class="block text-xs font-semibold text-slate-700 mb-1">종료일 <span class="font-normal text-slate-400">(선택)</span></label>
+            <input id="eventEndDateInput" type="date" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">제목 <span class="text-rose-500">*</span></label>
+          <label for="eventCategoryInput" class="block text-xs font-semibold text-slate-700 mb-1">분류</label>
+          <select id="eventCategoryInput" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl">
+            <option value="교육활동">교육활동</option>
+            <option value="교무행정">교무행정</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label class="block text-xs font-bold text-slate-700">제목 <span class="text-rose-500">*</span></label>
+            <button id="btnToggleEventHistory" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold cursor-pointer">이전 내용 불러오기</button>
+          </div>
+          <div id="eventHistoryPanel" class="hidden mb-2 max-h-40 overflow-y-auto p-2 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5"></div>
           <input id="eventTitleInput" type="text" required placeholder="예: 현장체험학습, 교직원 회의" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">교시 / 시간</label>
-            <input id="eventTimeInput" type="text" placeholder="예: 1~4교시, 15:00" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+        <div class="space-y-2">
+          <label for="eventTimeSelect" class="block text-xs font-semibold text-slate-700">교시 / 시간</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <select id="eventTimeSelect" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl">
+              <option value="">선택 안 함</option>
+              <option value="종일">종일</option>
+              <option value="아침">아침</option>
+              <option value="1교시">1교시</option>
+              <option value="2교시">2교시</option>
+              <option value="중간">중간</option>
+              <option value="3교시">3교시</option>
+              <option value="4교시">4교시</option>
+              <option value="점심">점심</option>
+              <option value="5교시">5교시</option>
+              <option value="6교시">6교시</option>
+              <option value="__custom__">직접 입력</option>
+            </select>
+            <input id="eventManagerInput" type="text" placeholder="담당자 (예: 교무부, 홍길동)" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">담당자</label>
-            <input id="eventManagerInput" type="text" placeholder="예: 교무부, 홍길동" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
-          </div>
+          <input id="eventTimeInput" type="text" placeholder="직접 입력 (예: 15:00, 1~3교시)" class="hidden w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">대상 학년 (중복 선택)</label>
-          <div id="eventGradesWrap" class="flex flex-wrap gap-1.5">
-            <label class="px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold cursor-pointer"><input type="checkbox" value="전교생" class="event-grade-chk mr-1" />전교생</label>
-            <label class="px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold cursor-pointer"><input type="checkbox" value="1학년" class="event-grade-chk mr-1" />1</label>
-            <label class="px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold cursor-pointer"><input type="checkbox" value="2학년" class="event-grade-chk mr-1" />2</label>
-            <label class="px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold cursor-pointer"><input type="checkbox" value="3학년" class="event-grade-chk mr-1" />3</label>
-            <label class="px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold cursor-pointer"><input type="checkbox" value="4학년" class="event-grade-chk mr-1" />4</label>
-            <label class="px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold cursor-pointer"><input type="checkbox" value="5학년" class="event-grade-chk mr-1" />5</label>
-            <label class="px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold cursor-pointer"><input type="checkbox" value="6학년" class="event-grade-chk mr-1" />6</label>
+          <span class="block text-xs font-semibold text-slate-700 mb-1.5">대상 학년 <span class="text-[11px] font-normal text-slate-400">(중복 선택 가능)</span></span>
+          <div class="flex flex-wrap gap-1.5">
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-xs font-medium text-slate-700 cursor-pointer">
+              <input type="checkbox" name="eventGrade" value="유치원" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>유치원</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-xs font-medium text-slate-700 cursor-pointer">
+              <input type="checkbox" name="eventGrade" value="1학년" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>1학년</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-xs font-medium text-slate-700 cursor-pointer">
+              <input type="checkbox" name="eventGrade" value="2학년" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>2학년</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-xs font-medium text-slate-700 cursor-pointer">
+              <input type="checkbox" name="eventGrade" value="3학년" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>3학년</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-xs font-medium text-slate-700 cursor-pointer">
+              <input type="checkbox" name="eventGrade" value="4학년" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>4학년</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-xs font-medium text-slate-700 cursor-pointer">
+              <input type="checkbox" name="eventGrade" value="5학년" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>5학년</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-xs font-medium text-slate-700 cursor-pointer">
+              <input type="checkbox" name="eventGrade" value="6학년" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>6학년</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-xs font-medium text-slate-700 cursor-pointer">
+              <input type="checkbox" name="eventGrade" value="전교생" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>전교생</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-xs font-medium text-slate-700 cursor-pointer">
+              <input type="checkbox" name="eventGrade" value="교직원" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>교직원</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-xs font-medium text-slate-700 cursor-pointer">
+              <input id="eventGradeCustomChk" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>직접입력</span>
+            </label>
           </div>
+          <input id="eventGradeCustomInput" type="text" placeholder="직접 입력 (쉼표로 구분, 예: 학부모, 방과후)" class="hidden mt-2 w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">비고 / 세부내용</label>
@@ -515,18 +582,29 @@
   </div>
 
   <!-- 전달사항 등록 모달 -->
-  <div id="memoModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden">
+  <div id="memoModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden my-auto">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
         <h3 class="text-sm font-extrabold text-slate-900">전달사항 등록</h3>
         <button data-close-modal="memoModal" type="button" class="text-slate-400 hover:text-slate-600 font-bold cursor-pointer">✕</button>
       </div>
       <form id="memoForm" class="p-5 space-y-3">
         <input id="memoIdInput" type="hidden" />
-        <div>
-          <label for="memoDateInput" class="block text-xs font-bold text-slate-700 mb-1">날짜 <span class="text-rose-500">*</span></label>
-          <input id="memoDateInput" type="date" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-700">표시 기간 <span class="text-rose-500">*</span></span>
+          <button id="btnToggleMemoHistory" type="button" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-[11px] font-bold cursor-pointer">이전 내용 불러오기</button>
         </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="memoDateInput" class="block text-[11px] font-semibold text-slate-600 mb-1">시작일</label>
+            <input id="memoDateInput" type="date" required class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label for="memoEndDateInput" class="block text-[11px] font-semibold text-slate-600 mb-1">종료일 <span class="font-normal text-slate-400">(선택)</span></label>
+            <input id="memoEndDateInput" type="date" class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+        <div id="memoHistoryPanel" class="hidden max-h-40 overflow-y-auto p-2 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5"></div>
         <input id="memoAuthorInput" type="text" placeholder="작성자 / 부서" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
         <div>
           <label for="memoContentInput" class="block text-xs font-bold text-slate-700 mb-1">전달사항 내용 <span class="text-rose-500">*</span></label>
@@ -549,12 +627,19 @@
       </div>
       <form id="guidanceForm" class="p-5 space-y-3">
         <input id="guidanceIdInput" type="hidden" />
-        <div class="flex items-end justify-between gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-700">표시 기간 <span class="text-rose-500">*</span></span>
+          <button id="btnToggleGuidanceHistory" type="button" class="px-2.5 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-[11px] font-bold cursor-pointer">이전 내용 불러오기</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
           <div>
-            <label for="guidanceDateInput" class="block text-xs font-bold text-slate-700 mb-1">날짜 <span class="text-rose-500">*</span></label>
-            <input id="guidanceDateInput" type="date" required class="px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+            <label for="guidanceDateInput" class="block text-[11px] font-semibold text-slate-600 mb-1">시작일</label>
+            <input id="guidanceDateInput" type="date" required class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-xl" />
           </div>
-          <button id="btnToggleGuidanceHistory" type="button" class="px-3 py-2 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-xs font-bold cursor-pointer">이전 내용 불러오기</button>
+          <div>
+            <label for="guidanceEndDateInput" class="block text-[11px] font-semibold text-slate-600 mb-1">종료일 <span class="font-normal text-slate-400">(선택)</span></label>
+            <input id="guidanceEndDateInput" type="date" class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-xl" />
+          </div>
         </div>
         <div id="guidanceHistoryPanel" class="hidden max-h-40 overflow-y-auto p-2 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5"></div>
         <input id="guidanceAuthorInput" type="text" placeholder="작성자 / 부서" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
@@ -565,93 +650,6 @@
         <div class="flex justify-end gap-2 pt-1">
           <button data-close-modal="guidanceModal" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold cursor-pointer">취소</button>
           <button type="submit" class="px-5 py-2 rounded-xl bg-violet-600 text-white text-xs font-bold cursor-pointer">저장</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 일과운영 고정값 설정 모달 -->
-  <div id="fixedEventModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-        <h3 class="text-sm font-extrabold text-slate-900">일과운영 고정값 설정</h3>
-        <button data-close-modal="fixedEventModal" type="button" class="text-slate-400 hover:text-slate-600 font-bold cursor-pointer">✕</button>
-      </div>
-      <form id="fixedEventForm" class="p-5 space-y-3">
-        <p class="text-[11px] text-slate-500">여기에 저장한 내용은 매일 일과운영 목록과 교무일지 복사 내용에 자동으로 표시됩니다.</p>
-        <div>
-          <label for="fixedEventCategoryInput" class="block text-xs font-semibold text-slate-700 mb-1">분류</label>
-          <select id="fixedEventCategoryInput" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl">
-            <option value="교육활동">교육활동</option>
-            <option value="교무행정">교무행정</option>
-            <option value="기타">기타</option>
-          </select>
-        </div>
-        <div>
-          <label for="fixedEventTitleInput" class="block text-xs font-bold text-slate-700 mb-1">매일 반복 제목</label>
-          <input id="fixedEventTitleInput" type="text" placeholder="예: 아침 독서 활동 (비우고 저장하면 해제됩니다.)" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <input id="fixedEventTimeInput" type="text" placeholder="교시 / 시간 (선택)" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
-          <input id="fixedEventManagerInput" type="text" placeholder="담당자 (선택)" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
-        </div>
-        <textarea id="fixedEventNoteInput" rows="2" placeholder="비고 / 세부내용 (선택)" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl"></textarea>
-        <div class="flex items-center justify-between gap-2 pt-1">
-          <button id="btnClearFixedEvent" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold cursor-pointer">고정 해제</button>
-          <div class="flex gap-2">
-            <button data-close-modal="fixedEventModal" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold cursor-pointer">취소</button>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">저장</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 전달사항 고정값 설정 모달 -->
-  <div id="fixedMemoModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-        <h3 class="text-sm font-extrabold text-slate-900">전달사항 고정값 설정</h3>
-        <button data-close-modal="fixedMemoModal" type="button" class="text-slate-400 hover:text-slate-600 font-bold cursor-pointer">✕</button>
-      </div>
-      <form id="fixedMemoForm" class="p-5 space-y-3">
-        <p class="text-[11px] text-slate-500">여기에 저장한 내용은 매일 전달사항 목록과 교무일지 복사 내용에 자동으로 표시됩니다.</p>
-        <input id="fixedMemoAuthorInput" type="text" placeholder="작성자 / 부서 (선택)" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
-        <div>
-          <label for="fixedMemoContentInput" class="block text-xs font-bold text-slate-700 mb-1">매일 반복 내용</label>
-          <textarea id="fixedMemoContentInput" rows="4" placeholder="매일 반복 표시할 전달사항 내용을 입력하세요. (비우고 저장하면 해제됩니다.)" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl"></textarea>
-        </div>
-        <div class="flex items-center justify-between gap-2 pt-1">
-          <button id="btnClearFixedMemo" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold cursor-pointer">고정 해제</button>
-          <div class="flex gap-2">
-            <button data-close-modal="fixedMemoModal" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold cursor-pointer">취소</button>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer">저장</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 학생생활지도 고정값 설정 모달 -->
-  <div id="fixedGuidanceModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-        <h3 class="text-sm font-extrabold text-slate-900">학생생활지도 고정값 설정</h3>
-        <button data-close-modal="fixedGuidanceModal" type="button" class="text-slate-400 hover:text-slate-600 font-bold cursor-pointer">✕</button>
-      </div>
-      <form id="fixedGuidanceForm" class="p-5 space-y-3">
-        <p class="text-[11px] text-slate-500">여기에 저장한 내용은 매일 학생생활지도 목록과 교무일지 복사 내용에 자동으로 표시됩니다.</p>
-        <input id="fixedGuidanceAuthorInput" type="text" placeholder="작성자 / 부서 (선택)" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
-        <div>
-          <label for="fixedGuidanceContentInput" class="block text-xs font-bold text-slate-700 mb-1">매일 반복 내용</label>
-          <textarea id="fixedGuidanceContentInput" rows="4" placeholder="매일 반복 표시할 학생생활지도 내용을 입력하세요. (비우고 저장하면 해제됩니다.)" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl"></textarea>
-        </div>
-        <div class="flex items-center justify-between gap-2 pt-1">
-          <button id="btnClearFixedGuidance" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold cursor-pointer">고정 해제</button>
-          <div class="flex gap-2">
-            <button data-close-modal="fixedGuidanceModal" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold cursor-pointer">취소</button>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold cursor-pointer">저장</button>
-          </div>
         </div>
       </form>
     </div>
@@ -841,9 +839,6 @@
       subs: [],
       memos: [],
       guidances: [],
-      fixedEvent: { category: '교육활동', title: '', time: '', manager: '', note: '' },
-      fixedMemo: { author: '', content: '' },
-      fixedGuidance: { author: '', content: '' },
       subBoardEvents: [],
       newsletterExcludedIds: [],
       isAdmin: false
@@ -982,55 +977,92 @@
         return String(a?.id || '').localeCompare(String(b?.id || ''));
       });
     }
+    // 교시/시간 문자열을 기본 정렬용 숫자로 변환 (아침 -> 1~6교시 -> 점심 -> 시간 -> 방과후 -> 종일 -> 미입력)
+    function parseEventTimeSortKey(timeStr) {
+      const s = String(timeStr || '').trim();
+      if (!s) return 9999;
+      if (/아침/.test(s)) return 0;
+      const periodMatch = s.match(/(\d+)\s*교시/);
+      if (periodMatch) return 10 + Number(periodMatch[1]);
+      if (/점심/.test(s)) return 25;
+      const clockMatch = s.match(/(\d{1,2}):(\d{2})/);
+      if (clockMatch) return 100 + Number(clockMatch[1]) * 60 + Number(clockMatch[2]);
+      if (/오전/.test(s)) return 200;
+      if (/오후/.test(s)) return 800;
+      if (/방과후/.test(s)) return 1500;
+      if (/종일|전일/.test(s)) return 2000;
+      return 3000;
+    }
+    function sortEventsByTimeAndOrder(list) {
+      return (Array.isArray(list) ? list : []).slice().sort((a, b) => {
+        const hasOa = typeof a?.order === 'number';
+        const hasOb = typeof b?.order === 'number';
+        if (hasOa && hasOb && a.order !== b.order) return a.order - b.order;
+        const ta = parseEventTimeSortKey(a?.time);
+        const tb = parseEventTimeSortKey(b?.time);
+        if (ta !== tb) return ta - tb;
+        if (hasOa !== hasOb) return hasOa ? -1 : 1;
+        return String(a?.id || '').localeCompare(String(b?.id || ''));
+      });
+    }
     async function moveItemInDate(listName, itemId, direction) {
       if (!requireAdmin('순서 변경')) return;
-      const list = state[listName];
-      if (!Array.isArray(list)) return;
-      const target = list.find(x => x && x.id === itemId);
-      if (!target) return;
-      const targetDate = target.date;
-      const dayItems = sortByOrder(list.filter(x => x && x.date === targetDate));
-      const idx = dayItems.findIndex(x => x.id === itemId);
-      const swapIdx = idx + direction;
-      if (idx < 0 || swapIdx < 0 || swapIdx >= dayItems.length) return;
-
-      const tmp = dayItems[idx];
-      dayItems[idx] = dayItems[swapIdx];
-      dayItems[swapIdx] = tmp;
-
-      const orderMap = new Map();
-      dayItems.forEach((item, i) => {
-        item.order = i;
-        orderMap.set(item.id, item);
-      });
-
+      const targetDate = state.selectedDate;
       if (listName === 'events') {
-        const firstDayIdx = list.findIndex(x => x && x.date === targetDate);
-        const others = list.filter(x => !x || x.date !== targetDate);
-        const insertAt = firstDayIdx >= 0 ? Math.min(firstDayIdx, others.length) : others.length;
-        others.splice(insertAt, 0, ...dayItems);
-        state.events = others;
+        const dayItems = getDateEvents(targetDate);
+        const idx = dayItems.findIndex(x => x && x.id === itemId);
+        const swapIdx = idx + direction;
+        if (idx < 0 || swapIdx < 0 || swapIdx >= dayItems.length) return;
+        const tmp = dayItems[idx];
+        dayItems[idx] = dayItems[swapIdx];
+        dayItems[swapIdx] = tmp;
+        dayItems.forEach((item, i) => {
+          const target = state.events.find(e => e.id === item.id);
+          if (target) target.order = i;
+        });
         renderAll();
         await saveCoreStateToCloud();
         return;
       }
 
-      saveLocalData();
-      renderAll();
-
-      const itemA = orderMap.get(dayItems[idx].id);
-      const itemB = orderMap.get(dayItems[swapIdx].id);
       if (listName === 'memos') {
-        for (const item of dayItems) {
-          if (item) await saveMemoToCloud(item);
-        }
-      } else if (listName === 'guidances') {
+        const dayItems = getCombinedMemosForDate(targetDate);
+        const idx = dayItems.findIndex(x => x && x.id === itemId);
+        const swapIdx = idx + direction;
+        if (idx < 0 || swapIdx < 0 || swapIdx >= dayItems.length) return;
+        const tmp = dayItems[idx];
+        dayItems[idx] = dayItems[swapIdx];
+        dayItems[swapIdx] = tmp;
+        const touchedMemos = [];
+        dayItems.forEach((item, i) => {
+          const target = state.memos.find(m => m.id === item.id);
+          if (target) { target.order = i; touchedMemos.push(target); }
+        });
+        saveLocalData();
+        renderAll();
+        await Promise.all(touchedMemos.map(item => saveMemoToCloud(item)));
+        return;
+      }
+
+      if (listName === 'guidances') {
+        const dayItems = getCombinedGuidancesForDate(targetDate);
+        const idx = dayItems.findIndex(x => x && x.id === itemId);
+        const swapIdx = idx + direction;
+        if (idx < 0 || swapIdx < 0 || swapIdx >= dayItems.length) return;
+        const tmp = dayItems[idx];
+        dayItems[idx] = dayItems[swapIdx];
+        dayItems[swapIdx] = tmp;
+        const touchedGds = [];
+        dayItems.forEach((item, i) => {
+          const target = state.guidances.find(g => g.id === item.id);
+          if (target) { target.order = i; touchedGds.push(target); }
+        });
+        saveLocalData();
+        renderAll();
         if (!guidanceCollectionAvailable) {
           await saveCoreStateToCloud();
         } else {
-          for (const item of [itemA, itemB, ...dayItems.filter(x => x !== itemA && x !== itemB)]) {
-            if (item) await saveGuidanceToCloud(item);
-          }
+          await Promise.all(touchedGds.map(item => saveGuidanceToCloud(item)));
         }
       }
     }
@@ -1123,15 +1155,6 @@
         state.subs = Array.isArray(p.subs) ? p.subs : [];
         state.memos = Array.isArray(p.memos) ? p.memos : [];
         state.guidances = Array.isArray(p.guidances) ? p.guidances : [];
-        state.fixedEvent = (p.fixedEvent && typeof p.fixedEvent === 'object')
-          ? { category: String(p.fixedEvent.category || '교육활동'), title: String(p.fixedEvent.title || ''), time: String(p.fixedEvent.time || ''), manager: String(p.fixedEvent.manager || ''), note: String(p.fixedEvent.note || '') }
-          : { category: '교육활동', title: '', time: '', manager: '', note: '' };
-        state.fixedMemo = (p.fixedMemo && typeof p.fixedMemo === 'object')
-          ? { author: String(p.fixedMemo.author || ''), content: String(p.fixedMemo.content || '') }
-          : { author: '', content: '' };
-        state.fixedGuidance = (p.fixedGuidance && typeof p.fixedGuidance === 'object')
-          ? { author: String(p.fixedGuidance.author || ''), content: String(p.fixedGuidance.content || '') }
-          : { author: '', content: '' };
         state.subBoardEvents = Array.isArray(p.subBoardEvents) ? p.subBoardEvents : [];
         syncSubBoardToDailyLists();
       } catch (_) {}
@@ -1144,20 +1167,22 @@
         subs: state.subs,
         memos: state.memos,
         guidances: state.guidances,
-        fixedEvent: state.fixedEvent,
-        fixedMemo: state.fixedMemo,
-        fixedGuidance: state.fixedGuidance,
         subBoardEvents: state.subBoardEvents
       }));
     }
 
-    // 관리자 전용 데이터(일과운영, 출장, 보결, 학생생활지도, 고정값)를 Firestore에 저장
+    // 관리자 전용 데이터(일과운영, 출장, 보결, 학생생활지도)를 Firestore에 저장
     async function saveCoreStateToCloud() {
       saveLocalData();
       if (!isFirebaseConfigured(SCHOOL_LOG_FIREBASE_CONFIG) || !state.isAdmin) return;
       try {
-        updateCloudSyncBadge('syncing', '저장 중...');
         const cloud = await loadSchoolLogFirebase();
+        // Firebase에 실제 관리자 계정으로 로그인되지 않은 상태(미리보기 체험 등)에서는 원격 저장을 건너뜁니다.
+        if (!cloud?.auth?.currentUser) {
+          updateCloudSyncBadge('local', '기기 저장 (체험 모드)');
+          return;
+        }
+        updateCloudSyncBadge('syncing', '저장 중...');
         const { doc, setDoc } = cloud.modules.fsMod;
         const ref = doc(cloud.db, 'artifacts', SCHOOL_LOG_FIREBASE_CONFIG.projectId, 'public', 'data', 'school_log_state', 'main');
         await setDoc(ref, {
@@ -1165,13 +1190,15 @@
           trips: state.trips.filter(t => t && t.source !== 'subBoard'),
           subs: state.subs.filter(s => s && s.source !== 'subBoard'),
           guidances: state.guidances,
-          fixedEvent: state.fixedEvent,
-          fixedMemo: state.fixedMemo,
-          fixedGuidance: state.fixedGuidance,
           updatedAt: Date.now()
         }, { merge: true });
         updateCloudSyncBadge('synced', '실시간 동기화');
       } catch (err) {
+        if (err?.code === 'permission-denied') {
+          updateCloudSyncBadge('error', '권한 오류');
+          showToast('Firestore 보안 규칙에 핵심 데이터 저장 권한이 없습니다.', 'warning');
+          return;
+        }
         console.error('Firestore 핵심 데이터 저장 오류:', err);
         updateCloudSyncBadge('error', '동기화 오류');
         showToast('클라우드 저장에 실패했습니다. 보안 규칙을 확인해 주세요.', 'error');
@@ -1183,13 +1210,23 @@
       saveLocalData();
       if (!isFirebaseConfigured(SCHOOL_LOG_FIREBASE_CONFIG)) return;
       try {
-        updateCloudSyncBadge('syncing', '저장 중...');
         const cloud = await loadSchoolLogFirebase();
+        // Firebase 관리자 로그인 없이 체험 모드에서 순서 이동·수정할 때는 원격 저장을 건너뜁니다.
+        if (state.isAdmin && !cloud?.auth?.currentUser) {
+          updateCloudSyncBadge('local', '기기 저장 (체험 모드)');
+          return;
+        }
+        updateCloudSyncBadge('syncing', '저장 중...');
         const { doc, setDoc } = cloud.modules.fsMod;
         const ref = doc(cloud.db, 'artifacts', SCHOOL_LOG_FIREBASE_CONFIG.projectId, 'public', 'data', 'school_log_memos', memo.id);
         await setDoc(ref, { ...memo, updatedAt: Date.now() });
         updateCloudSyncBadge('synced', '실시간 동기화');
       } catch (err) {
+        if (err?.code === 'permission-denied') {
+          updateCloudSyncBadge('error', '권한 오류');
+          showToast('Firestore 보안 규칙에 전달사항 저장(수정) 권한이 없습니다.', 'warning');
+          return;
+        }
         console.error('전달사항 Firestore 저장 오류:', err);
         updateCloudSyncBadge('error', '동기화 오류');
         showToast('전달사항 클라우드 저장에 실패했습니다.', 'error');
@@ -1232,8 +1269,13 @@
         return;
       }
       try {
-        updateCloudSyncBadge('syncing', '저장 중...');
         const cloud = await loadSchoolLogFirebase();
+        // Firebase 관리자 로그인 없이 체험 모드에서 순서 이동·수정할 때는 원격 저장을 건너뜁니다.
+        if (state.isAdmin && !cloud?.auth?.currentUser) {
+          updateCloudSyncBadge('local', '기기 저장 (체험 모드)');
+          return;
+        }
+        updateCloudSyncBadge('syncing', '저장 중...');
         const { doc, setDoc } = cloud.modules.fsMod;
         const ref = doc(cloud.db, 'artifacts', SCHOOL_LOG_FIREBASE_CONFIG.projectId, 'public', 'data', 'school_log_guidances', guidance.id);
         await setDoc(ref, { ...guidance, updatedAt: Date.now() });
@@ -1264,8 +1306,13 @@
         return;
       }
       try {
-        updateCloudSyncBadge('syncing', '삭제 중...');
         const cloud = await loadSchoolLogFirebase();
+        // Firebase 관리자 로그인 없이 체험 모드에서 삭제할 때는 원격 삭제를 건너뜁니다.
+        if (!cloud?.auth?.currentUser) {
+          updateCloudSyncBadge('local', '기기 저장 (체험 모드)');
+          return;
+        }
+        updateCloudSyncBadge('syncing', '삭제 중...');
         const { doc, deleteDoc } = cloud.modules.fsMod;
         const ref = doc(cloud.db, 'artifacts', SCHOOL_LOG_FIREBASE_CONFIG.projectId, 'public', 'data', 'school_log_guidances', guidanceId);
         await deleteDoc(ref);
@@ -1376,27 +1423,6 @@
               state.subs = Array.isArray(data.subs) ? data.subs : [];
               if (!state.guidances.length && Array.isArray(data.guidances)) {
                 state.guidances = data.guidances;
-              }
-              if (data.fixedEvent && typeof data.fixedEvent === 'object') {
-                state.fixedEvent = {
-                  category: String(data.fixedEvent.category || '교육활동'),
-                  title: String(data.fixedEvent.title || ''),
-                  time: String(data.fixedEvent.time || ''),
-                  manager: String(data.fixedEvent.manager || ''),
-                  note: String(data.fixedEvent.note || '')
-                };
-              }
-              if (data.fixedMemo && typeof data.fixedMemo === 'object') {
-                state.fixedMemo = {
-                  author: String(data.fixedMemo.author || ''),
-                  content: String(data.fixedMemo.content || '')
-                };
-              }
-              if (data.fixedGuidance && typeof data.fixedGuidance === 'object') {
-                state.fixedGuidance = {
-                  author: String(data.fixedGuidance.author || ''),
-                  content: String(data.fixedGuidance.content || '')
-                };
               }
               syncSubBoardToDailyLists();
               saveLocalData();
@@ -1645,8 +1671,8 @@
       document.getElementById('appShell').classList.remove('hidden');
 
       const adminBtnIds = [
-        'btnOpenFixedEvent', 'btnAddEventCard', 'btnAddTrip', 'btnAddSub',
-        'btnOpenFixedMemo', 'btnAddMemo', 'btnOpenFixedGuidance', 'btnAddGuidance', 'btnOpenSubBoardImport',
+        'btnAddEventCard', 'btnAddTrip', 'btnAddSub',
+        'btnAddMemo', 'btnAddGuidance', 'btnOpenSubBoardImport',
         'btnOpenSubBoardPopup', 'adminToolsCard', 'btnLogout', 'btnMobileFab'
       ];
       adminBtnIds.forEach(id => {
@@ -1669,29 +1695,28 @@
       return String(text || '').toLowerCase().includes(q);
     }
     function getDateEvents(dateStr) {
-      return sortByOrder(state.events.filter(ev => {
-        if (ev.date !== dateStr) return false;
+      return sortEventsByTimeAndOrder(state.events.filter(ev => {
+        if (!isItemOnDate(ev, dateStr)) return false;
         if (state.categoryFilter !== '전체' && ev.category !== state.categoryFilter) return false;
-        return matchesSearch(`${ev.title} ${ev.manager} ${ev.note} ${(ev.grades || []).join(' ')}`);
+        return matchesSearch(`${ev.title} ${ev.manager} ${(ev.grades || []).join(' ')} ${ev.note}`);
       }));
     }
-    // 일간·주간·월간 공통으로 고정값(state.fixedEvent) 필터링 결과를 반환합니다.
-    function getVisibleFixedEvent() {
-      const fe = state.fixedEvent || {};
-      const title = String(fe.title || '').trim();
-      if (!title) return null;
-      const category = String(fe.category || '교육활동');
-      const time = String(fe.time || '').trim();
-      const manager = String(fe.manager || '').trim();
-      const note = String(fe.note || '').trim();
-      if (state.categoryFilter !== '전체' && category !== state.categoryFilter) return null;
-      if (!matchesSearch(`${title} ${manager} ${note} ${category}`)) return null;
-      return { isFixed: true, category, title, time, manager, note };
-    }
     function getDateEventsWithFixed(dateStr) {
-      const fe = getVisibleFixedEvent();
-      const evs = getDateEvents(dateStr);
-      return fe ? [fe, ...evs] : evs;
+      return getDateEvents(dateStr);
+    }
+    function isItemOnDate(item, dateStr) {
+      if (!item || !item.date) return false;
+      const start = String(item.date).trim();
+      const end = (item.endDate && item.endDate >= start) ? String(item.endDate).trim() : start;
+      return dateStr >= start && dateStr <= end;
+    }
+    function getCombinedMemosForDate(dateStr) {
+      const normal = state.memos.filter(m => isItemOnDate(m, dateStr) && matchesSearch(`${m.author} ${m.content}`));
+      return sortByOrder(normal);
+    }
+    function getCombinedGuidancesForDate(dateStr) {
+      const normal = state.guidances.filter(g => isItemOnDate(g, dateStr) && matchesSearch(`${g.author} ${g.content}`));
+      return sortByOrder(normal);
     }
     function renderAll() {
       const d = parseDate(state.selectedDate);
@@ -1727,32 +1752,28 @@
       else renderMonthView();
     }
     function renderDayView() {
-      const evs = getDateEvents(state.selectedDate);
-      const fe = getVisibleFixedEvent();
-      const showFixedEvent = Boolean(fe);
-      const totalEventCount = evs.length + (showFixedEvent ? 1 : 0);
-      document.getElementById('dayEventCountBadge').textContent = `${totalEventCount}건`;
-      const fixedEventCardHtml = showFixedEvent
-        ? `<div class="p-3 rounded-xl border border-indigo-300/80 bg-indigo-50/70 flex items-start justify-between gap-2">
-            <div class="min-w-0 space-y-0.5">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-bold">${escapeHtml(fe.category)}</span>
-                <span class="text-[10px] font-bold text-indigo-700">(매일 고정)</span>
-                <span class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(fe.title)}</span>
-                ${fe.time ? `<span class="text-[11px] text-slate-500">· ${escapeHtml(fe.time)}</span>` : ''}
-              </div>
-              ${(fe.manager || fe.note) ? `<div class="text-[11px] text-slate-500">${fe.manager ? `담당: ${escapeHtml(fe.manager)} ` : ''}${fe.note ? `· ${escapeHtml(fe.note)}` : ''}</div>` : ''}
-            </div>
-            ${state.isAdmin ? `<button type="button" id="btnEditFixedEventInline" class="px-2 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-700 text-[10px] font-bold cursor-pointer shrink-0">수정</button>` : ''}
-          </div>`
-        : '';
-      document.getElementById('eventListContainer').innerHTML = totalEventCount === 0
-        ? '<div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-400 text-center">등록된 일과운영이 없습니다.</div>'
-        : fixedEventCardHtml + evs.map((ev, idx) => `
-          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 flex items-start justify-between gap-2">
+      const editIconSvg = '<svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+      const deleteIconSvg = '<svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>';
+      const actionBtnBase = 'w-5 h-5 rounded-md border inline-flex items-center justify-center cursor-pointer transition';
+      const moveBtnCls = `${actionBtnBase} bg-white border-slate-200 text-slate-600 hover:bg-slate-50 text-[8px] font-bold disabled:opacity-30 disabled:cursor-not-allowed`;
+      const editBtnCls = `${actionBtnBase} bg-white border-slate-200 text-slate-600 hover:text-indigo-700 hover:border-indigo-300`;
+      const delBtnCls = `${actionBtnBase} bg-rose-50 border-rose-200 text-rose-600 hover:bg-rose-100`;
+      const allEvs = getDateEventsWithFixed(state.selectedDate);
+      document.getElementById('dayEventCountBadge').textContent = `${allEvs.length}건`;
+      document.getElementById('eventListContainer').innerHTML = allEvs.length === 0
+        ? '<div class="p-4 rounded-xl bg-white/80 border border-dashed border-indigo-200 text-xs text-slate-400 text-center">등록된 일과운영이 없습니다.</div>'
+        : allEvs.map((ev, idx) => {
+          const moveBtns = state.isAdmin
+            ? `<button type="button" data-move-event="${escapeHtml(ev.id)}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="${moveBtnCls}" title="위로 이동" aria-label="위로 이동">▲</button><button type="button" data-move-event="${escapeHtml(ev.id)}" data-dir="1" ${idx === allEvs.length - 1 ? 'disabled' : ''} class="${moveBtnCls}" title="아래로 이동" aria-label="아래로 이동">▼</button>`
+            : '';
+          const rangeBadge = (ev.endDate && ev.endDate > ev.date)
+            ? `<span class="inline-flex px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[9px] font-bold">${escapeHtml(ev.date.slice(5).replace('-', '/'))}~${escapeHtml(ev.endDate.slice(5).replace('-', '/'))}</span>`
+            : '';
+          return `<div class="p-3 rounded-xl border border-indigo-200/80 bg-white/90 shadow-[0_1px_2px_rgba(79,70,229,0.06)] flex items-start justify-between gap-2">
             <div class="min-w-0 space-y-0.5">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold">${escapeHtml(ev.category)}</span>
+                ${rangeBadge}
                 <span class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(ev.title)}</span>
                 ${ev.time ? `<span class="text-[11px] text-slate-500">· ${escapeHtml(ev.time)}</span>` : ''}
               </div>
@@ -1762,8 +1783,9 @@
                 ${ev.note ? `· ${escapeHtml(ev.note)}` : ''}
               </div>
             </div>
-            ${state.isAdmin ? `<div class="flex items-center gap-1 shrink-0"><button type="button" data-move-event="${escapeHtml(ev.id)}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-1 rounded-lg bg-white border border-slate-200 text-[10px] font-bold cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed" title="위로 이동">▲</button><button type="button" data-move-event="${escapeHtml(ev.id)}" data-dir="1" ${idx === evs.length - 1 ? 'disabled' : ''} class="px-1.5 py-1 rounded-lg bg-white border border-slate-200 text-[10px] font-bold cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed" title="아래로 이동">▼</button><button type="button" data-edit-event="${escapeHtml(ev.id)}" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[10px] font-bold cursor-pointer">수정</button><button type="button" data-delete-event="${escapeHtml(ev.id)}" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold cursor-pointer">삭제</button></div>` : ''}
-          </div>`).join('');
+            ${state.isAdmin ? `<div class="flex items-center gap-1 shrink-0">${moveBtns}<button type="button" data-edit-event="${escapeHtml(ev.id)}" class="${editBtnCls}" title="수정" aria-label="수정">${editIconSvg}</button><button type="button" data-delete-event="${escapeHtml(ev.id)}" class="${delBtnCls}" title="삭제" aria-label="삭제">${deleteIconSvg}</button></div>` : ''}
+          </div>`;
+        }).join('');
 
       const trips = state.trips.filter(t => t.date === state.selectedDate && matchesSearch(`${t.name} ${t.type} ${t.reason}`));
       document.getElementById('tripListContainer').innerHTML = trips.length === 0
@@ -1783,58 +1805,45 @@
             ${state.isAdmin ? `<button type="button" data-delete-sub="${escapeHtml(s.id)}" class="text-rose-500 text-[10px] font-bold cursor-pointer">✕</button>` : ''}
           </div>`).join('');
 
-      const memos = sortByOrder(state.memos.filter(m => m.date === state.selectedDate && matchesSearch(`${m.author} ${m.content}`)));
-      const fixedMemoContent = String(state.fixedMemo?.content || '').trim();
-      const fixedMemoAuthor = String(state.fixedMemo?.author || '').trim();
-      const showFixedMemo = Boolean(fixedMemoContent && matchesSearch(`${fixedMemoAuthor} ${fixedMemoContent}`));
-      const totalMemoCount = memos.length + (showFixedMemo ? 1 : 0);
-      document.getElementById('dayMemoCountBadge').textContent = `${totalMemoCount}건`;
-      const fixedMemoCardHtml = showFixedMemo
-        ? `<div class="p-2.5 rounded-xl bg-amber-100/60 border border-amber-300/80 flex items-start justify-between gap-2 text-xs">
+      const allMemos = getCombinedMemosForDate(state.selectedDate);
+      document.getElementById('dayMemoCountBadge').textContent = `${allMemos.length}건`;
+      document.getElementById('memoListContainer').innerHTML = allMemos.length === 0
+        ? '<div class="p-3 rounded-xl bg-white/80 border border-dashed border-amber-200 text-xs text-slate-400 text-center">전달사항이 없습니다.</div>'
+        : allMemos.map((m, idx) => {
+          const moveBtns = state.isAdmin
+            ? `<button type="button" data-move-memo="${escapeHtml(m.id)}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="${moveBtnCls}" title="위로 이동" aria-label="위로 이동">▲</button><button type="button" data-move-memo="${escapeHtml(m.id)}" data-dir="1" ${idx === allMemos.length - 1 ? 'disabled' : ''} class="${moveBtnCls}" title="아래로 이동" aria-label="아래로 이동">▼</button>`
+            : '';
+          const rangeBadge = (m.endDate && m.endDate > m.date)
+            ? `<span class="inline-flex px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-bold ml-1">${escapeHtml(m.date.slice(5).replace('-', '/'))}~${escapeHtml(m.endDate.slice(5).replace('-', '/'))}</span>`
+            : '';
+          return `<div class="p-2.5 rounded-xl bg-white/90 border border-amber-200/90 shadow-[0_1px_2px_rgba(217,119,6,0.06)] flex items-start justify-between gap-2 text-xs">
             <div class="min-w-0">
-              <div class="text-[10px] font-bold text-amber-800 mb-0.5">${fixedMemoAuthor ? `${escapeHtml(fixedMemoAuthor)} ` : ''}(매일 고정)</div>
-              <div class="text-slate-800 whitespace-pre-line">${escapeHtml(fixedMemoContent)}</div>
-            </div>
-            ${state.isAdmin ? `<button type="button" id="btnEditFixedMemoInline" class="text-amber-700 text-[10px] font-bold cursor-pointer shrink-0">수정</button>` : ''}
-          </div>`
-        : '';
-      document.getElementById('memoListContainer').innerHTML = totalMemoCount === 0
-        ? '<div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-400 text-center">전달사항이 없습니다.</div>'
-        : fixedMemoCardHtml + memos.map((m, idx) => `
-          <div class="p-2.5 rounded-xl bg-amber-50/50 border border-amber-200/70 flex items-start justify-between gap-2 text-xs">
-            <div class="min-w-0">
-              ${m.author ? `<div class="text-[10px] font-bold text-amber-800 mb-0.5">${escapeHtml(m.author)}${m.isGuest ? ' (외부)' : ''}</div>` : ''}
+              ${(m.author || rangeBadge) ? `<div class="text-[10px] font-bold text-amber-800 mb-0.5">${escapeHtml(m.author || '')}${m.isGuest ? ' (외부)' : ''}${rangeBadge}</div>` : ''}
               <div class="text-slate-800 whitespace-pre-line">${escapeHtml(m.content)}</div>
             </div>
-            ${state.isAdmin ? `<div class="flex items-center gap-1 shrink-0"><button type="button" data-move-memo="${escapeHtml(m.id)}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="px-1 py-0.5 rounded bg-white border border-amber-200 text-amber-700 text-[10px] font-bold cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed" title="위로 이동">▲</button><button type="button" data-move-memo="${escapeHtml(m.id)}" data-dir="1" ${idx === memos.length - 1 ? 'disabled' : ''} class="px-1 py-0.5 rounded bg-white border border-amber-200 text-amber-700 text-[10px] font-bold cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed" title="아래로 이동">▼</button><button type="button" data-delete-memo="${escapeHtml(m.id)}" class="text-rose-500 text-[10px] font-bold cursor-pointer pl-0.5">✕</button></div>` : ''}
-          </div>`).join('');
+            ${state.isAdmin ? `<div class="flex items-center gap-1 shrink-0">${moveBtns}<button type="button" data-edit-memo="${escapeHtml(m.id)}" class="${editBtnCls}" title="수정" aria-label="수정">${editIconSvg}</button><button type="button" data-delete-memo="${escapeHtml(m.id)}" class="${delBtnCls}" title="삭제" aria-label="삭제">${deleteIconSvg}</button></div>` : ''}
+          </div>`;
+        }).join('');
 
-      const gds = sortByOrder(state.guidances.filter(g => g.date === state.selectedDate && matchesSearch(`${g.author} ${g.content}`)));
-      const fixedContent = String(state.fixedGuidance?.content || '').trim();
-      const fixedAuthor = String(state.fixedGuidance?.author || '').trim();
-      const showFixed = Boolean(fixedContent && matchesSearch(`${fixedAuthor} ${fixedContent}`));
-      const totalGuidanceCount = gds.length + (showFixed ? 1 : 0);
-      document.getElementById('dayGuidanceCountBadge').textContent = `${totalGuidanceCount}건`;
-      const fixedCardHtml = showFixed
-        ? `<div class="p-2.5 rounded-xl bg-violet-100/60 border border-violet-300/80 flex items-start justify-between gap-2 text-xs">
+      const allGds = getCombinedGuidancesForDate(state.selectedDate);
+      document.getElementById('dayGuidanceCountBadge').textContent = `${allGds.length}건`;
+      document.getElementById('guidanceListContainer').innerHTML = allGds.length === 0
+        ? '<div class="p-3 rounded-xl bg-white/80 border border-dashed border-violet-200 text-xs text-slate-400 text-center">학생생활지도 내용이 없습니다.</div>'
+        : allGds.map((g, idx) => {
+          const moveBtns = state.isAdmin
+            ? `<button type="button" data-move-guidance="${escapeHtml(g.id)}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="${moveBtnCls}" title="위로 이동" aria-label="위로 이동">▲</button><button type="button" data-move-guidance="${escapeHtml(g.id)}" data-dir="1" ${idx === allGds.length - 1 ? 'disabled' : ''} class="${moveBtnCls}" title="아래로 이동" aria-label="아래로 이동">▼</button>`
+            : '';
+          const rangeBadge = (g.endDate && g.endDate > g.date)
+            ? `<span class="inline-flex px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 text-[9px] font-bold ml-1">${escapeHtml(g.date.slice(5).replace('-', '/'))}~${escapeHtml(g.endDate.slice(5).replace('-', '/'))}</span>`
+            : '';
+          return `<div class="p-2.5 rounded-xl bg-white/90 border border-violet-200/90 shadow-[0_1px_2px_rgba(124,58,237,0.06)] flex items-start justify-between gap-2 text-xs">
             <div class="min-w-0">
-              <div class="text-[10px] font-bold text-violet-800 mb-0.5">${fixedAuthor ? `${escapeHtml(fixedAuthor)} ` : ''}(매일 고정)</div>
-              <div class="text-slate-800 whitespace-pre-line">${escapeHtml(fixedContent)}</div>
-            </div>
-            ${state.isAdmin ? `<button type="button" id="btnEditFixedGuidanceInline" class="text-violet-700 text-[10px] font-bold cursor-pointer shrink-0">수정</button>` : ''}
-          </div>`
-        : '';
-      const normalGuidanceHtml = gds.map((g, idx) => `
-          <div class="p-2.5 rounded-xl bg-violet-50/50 border border-violet-200/70 flex items-start justify-between gap-2 text-xs">
-            <div class="min-w-0">
-              ${g.author ? `<div class="text-[10px] font-bold text-violet-800 mb-0.5">${escapeHtml(g.author)}${g.isGuest ? ' (외부)' : ''}</div>` : ''}
+              ${(g.author || rangeBadge) ? `<div class="text-[10px] font-bold text-violet-800 mb-0.5">${escapeHtml(g.author || '')}${g.isGuest ? ' (외부)' : ''}${rangeBadge}</div>` : ''}
               <div class="text-slate-800 whitespace-pre-line">${escapeHtml(g.content)}</div>
             </div>
-            ${state.isAdmin ? `<div class="flex items-center gap-1 shrink-0"><button type="button" data-move-guidance="${escapeHtml(g.id)}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="px-1 py-0.5 rounded bg-white border border-violet-200 text-violet-700 text-[10px] font-bold cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed" title="위로 이동">▲</button><button type="button" data-move-guidance="${escapeHtml(g.id)}" data-dir="1" ${idx === gds.length - 1 ? 'disabled' : ''} class="px-1 py-0.5 rounded bg-white border border-violet-200 text-violet-700 text-[10px] font-bold cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed" title="아래로 이동">▼</button><button type="button" data-delete-guidance="${escapeHtml(g.id)}" class="text-rose-500 text-[10px] font-bold cursor-pointer pl-0.5">✕</button></div>` : ''}
-          </div>`).join('');
-      document.getElementById('guidanceListContainer').innerHTML = totalGuidanceCount === 0
-        ? '<div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-400 text-center">학생생활지도 내용이 없습니다.</div>'
-        : `${fixedCardHtml}${normalGuidanceHtml}`;
+            ${state.isAdmin ? `<div class="flex items-center gap-1 shrink-0">${moveBtns}<button type="button" data-edit-guidance="${escapeHtml(g.id)}" class="${editBtnCls}" title="수정" aria-label="수정">${editIconSvg}</button><button type="button" data-delete-guidance="${escapeHtml(g.id)}" class="${delBtnCls}" title="삭제" aria-label="삭제">${deleteIconSvg}</button></div>` : ''}
+          </div>`;
+        }).join('');
     }
     function renderWeekView() {
       const d = parseDate(state.selectedDate);
@@ -1854,9 +1863,8 @@
           <div class="flex-1 min-w-0 space-y-1.5">
             ${evs.length === 0
               ? '<div class="text-[11px] text-slate-400 py-0.5">등록된 일과운영이 없습니다.</div>'
-              : evs.map(ev => `<div class="px-2.5 py-1.5 rounded-lg ${ev.isFixed ? 'bg-indigo-50/70 border border-indigo-200' : 'bg-white border border-slate-200'} flex flex-wrap items-center gap-1.5 text-xs">
-                  <span class="px-1.5 py-0.5 rounded-full ${ev.isFixed ? 'bg-indigo-100 text-indigo-800' : 'bg-indigo-50 text-indigo-700'} text-[10px] font-bold shrink-0">${escapeHtml(ev.category)}</span>
-                  ${ev.isFixed ? '<span class="text-[10px] font-bold text-indigo-700 shrink-0">(매일 고정)</span>' : ''}
+              : evs.map(ev => `<div class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold shrink-0">${escapeHtml(ev.category)}</span>
                   <span class="font-bold text-slate-900">${escapeHtml(ev.title)}</span>
                   ${ev.time ? `<span class="text-[11px] text-slate-500">· ${escapeHtml(ev.time)}</span>` : ''}
                   ${ev.manager ? `<span class="text-[11px] text-slate-400 ml-auto">${escapeHtml(ev.manager)}</span>` : ''}
@@ -1880,7 +1888,7 @@
         if (i % 7 === 0) cells += '<tr>';
         cells += `<td data-pick-date="${ds}" class="align-top p-1.5 border border-slate-200 min-w-[90px] h-20 cursor-pointer ${inM ? 'bg-white hover:bg-indigo-50/30' : 'bg-slate-50 text-slate-300'}">
           <div class="text-[11px] font-bold">${cur.getDate()}</div>
-          ${evs.slice(0, 2).map(ev => `<div class="mt-0.5 px-1 py-0.5 rounded ${ev.isFixed ? 'bg-indigo-100 text-indigo-900 font-semibold' : 'bg-indigo-50 text-indigo-800'} text-[10px] truncate">${ev.isFixed ? '[고정] ' : ''}${escapeHtml(ev.title)}</div>`).join('')}
+          ${evs.slice(0, 2).map(ev => `<div class="mt-0.5 px-1 py-0.5 rounded bg-indigo-50 text-indigo-800 text-[10px] truncate">${escapeHtml(ev.title)}</div>`).join('')}
           ${evs.length > 2 ? `<div class="text-[9px] text-indigo-600 font-bold">+${evs.length - 2}건</div>` : ''}
         </td>`;
         if (i % 7 === 6) cells += '</tr>';
@@ -1894,38 +1902,23 @@
     function buildDailyReportText(dateStr) {
       const d = parseDate(dateStr);
       const header = `[${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${WEEKDAYS_KO[d.getDay()]}) 교무일지]`;
-      const evs = sortByOrder(state.events.filter(e => e.date === dateStr));
+      const evs = sortEventsByTimeAndOrder(state.events.filter(e => isItemOnDate(e, dateStr)));
       const trips = state.trips.filter(t => t.date === dateStr);
       const subs = state.subs.filter(s => s.date === dateStr);
-      const memos = sortByOrder(state.memos.filter(m => m.date === dateStr));
-      const gds = sortByOrder(state.guidances.filter(g => g.date === dateStr));
+      const memos = sortByOrder(state.memos.filter(m => isItemOnDate(m, dateStr)));
+      const gds = sortByOrder(state.guidances.filter(g => isItemOnDate(g, dateStr)));
       const lines = [header, '', '1. 일과운영'];
-      const evLines = [];
-      if (String(state.fixedEvent?.title || '').trim()) {
-        const fe = state.fixedEvent;
-        evLines.push(`- ${fe.title.trim()}${fe.time ? ` (${fe.time.trim()})` : ''}${fe.manager ? ` [${fe.manager.trim()}]` : ''}`);
-      }
-      evs.forEach(e => evLines.push(`- ${e.title}${e.time ? ` (${e.time})` : ''}${e.manager ? ` [${e.manager}]` : ''}`));
+      const evLines = evs.map(e => `- ${e.title}${e.time ? ` (${e.time})` : ''}${e.manager ? ` [${e.manager}]` : ''}`);
       lines.push(...(evLines.length ? evLines : ['- 없음']));
       lines.push('', '2. 출장·연수');
       lines.push(...(trips.length ? trips.map(t => `- ${maskNameForViewer(t.name)} (${t.type}${t.time ? `, ${t.time}` : ''})${t.reason ? `: ${t.reason}` : ''}`) : ['- 없음']));
       lines.push('', '3. 보결');
       lines.push(...(subs.length ? subs.map(s => `- ${s.period} ${maskNameForViewer(s.teacher)}${s.target ? ` (원담당: ${maskNameForViewer(s.target)})` : ''}`) : ['- 없음']));
       lines.push('', '4. 전달사항');
-      const mmLines = [];
-      if (String(state.fixedMemo?.content || '').trim()) {
-        const ma = String(state.fixedMemo.author || '').trim();
-        mmLines.push(`- ${ma ? `[${ma}] ` : ''}${state.fixedMemo.content.trim()}`);
-      }
-      memos.forEach(m => mmLines.push(`- ${m.author ? `[${m.author}] ` : ''}${m.content}`));
+      const mmLines = memos.map(m => `- ${m.author ? `[${m.author}] ` : ''}${m.content}`);
       lines.push(...(mmLines.length ? mmLines : ['- 없음']));
       lines.push('', '5. 학생생활지도');
-      const gdLines = [];
-      if (String(state.fixedGuidance?.content || '').trim()) {
-        const fa = String(state.fixedGuidance.author || '').trim();
-        gdLines.push(`- ${fa ? `[${fa}] ` : ''}${state.fixedGuidance.content.trim()}`);
-      }
-      gds.forEach(g => gdLines.push(`- ${g.author ? `[${g.author}] ` : ''}${g.content}`));
+      const gdLines = gds.map(g => `- ${g.author ? `[${g.author}] ` : ''}${g.content}`);
       lines.push(...(gdLines.length ? gdLines : ['- 없음']));
       return lines.join('\n');
     }
@@ -2054,40 +2047,31 @@
       w.document.write(html);
       w.document.close();
       w.focus();
-      setTimeout(() => {
-        try { w.print(); } catch (_) {}
-      }, 250);
-    }
-    function escapeXml(val) {
-      return String(val ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&apos;');
-    }
-    function xmlLinesToParagraphs(text, styleName) {
-      const lines = String(text ?? '').split(/\r?\n/);
-      return lines.map(line => `<text:p text:style-name="${styleName}">${escapeXml(line)}</text:p>`).join('');
+      setTimeout(() => { try { w.print(); } catch (_) {} }, 250);
     }
     async function exportNewsletterOdt() {
+      if (typeof JSZip === 'undefined') {
+        showToast('ODT 생성 라이브러리(JSZip)를 불러오지 못했습니다.', 'error');
+        return;
+      }
       try {
+        renderNewsletterSheet();
         const { issue, dept, docTitle, greeting, footer } = getNewsletterFormData();
         const rows = getSelectedNewsletterEvents();
         const safeName = docTitle.replace(/[\\/:*?"<>|]/g, '_');
-
-        if (typeof JSZip === 'undefined') {
-          showToast('ODT 생성 라이브러리를 불러오지 못해 잠시 후 다시 시도해 주세요.', 'error');
-          return;
-        }
-
+        const escapeXml = (val) => String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&apos;');
+        const xmlLinesToParagraphs = (text, styleName) => {
+          const lines = String(text ?? '').split(/\r?\n/);
+          return lines.map(line => `<text:p text:style-name="${styleName}">${escapeXml(line)}</text:p>`).join('');
+        };
         const zip = new JSZip();
-        const fixedDate = new Date(Date.UTC(2020, 0, 1, 0, 0, 0));
-        zip.file('mimetype', 'application/vnd.oasis.opendocument.text', {
-          compression: 'STORE',
-          createFolders: false,
-          date: fixedDate
-        });
+        const fixedDate = new Date(2026, 0, 1, 0, 0, 0);
+        zip.file('mimetype', 'application/vnd.oasis.opendocument.text', { compression: 'STORE', createFolders: false, date: fixedDate });
 
         const manifestXml = `<?xml version="1.0" encoding="UTF-8"?>
 <manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2">
@@ -2933,7 +2917,7 @@
     }
     function exportBackupJson() {
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify({ events: state.events, trips: state.trips, subs: state.subs, memos: state.memos, guidances: state.guidances, fixedEvent: state.fixedEvent, fixedMemo: state.fixedMemo, fixedGuidance: state.fixedGuidance, subBoardEvents: state.subBoardEvents }, null, 2)], { type: 'application/json' }));
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ events: state.events, trips: state.trips, subs: state.subs, memos: state.memos, guidances: state.guidances, subBoardEvents: state.subBoardEvents }, null, 2)], { type: 'application/json' }));
       a.download = `스마트교무일지_백업_${formatDate(new Date())}.json`;
       a.click();
       showToast('JSON 백업을 저장했습니다.', 'success');
@@ -2967,28 +2951,103 @@
       }
     }
 
-    // =========================================================================
-    // 이벤트 바인딩
-    // =========================================================================
+    const PRESET_EVENT_TIMES = new Set(['', '종일', '아침', '1교시', '2교시', '중간', '3교시', '4교시', '점심', '5교시', '6교시']);
+    function applyTimeToEventModal(timeVal) {
+      const sel = document.getElementById('eventTimeSelect');
+      const inp = document.getElementById('eventTimeInput');
+      if (!sel || !inp) return;
+      const val = String(timeVal || '').trim();
+      if (PRESET_EVENT_TIMES.has(val)) {
+        sel.value = val;
+        inp.value = '';
+        inp.classList.add('hidden');
+      } else {
+        sel.value = '__custom__';
+        inp.value = val;
+        inp.classList.remove('hidden');
+      }
+    }
+    function readTimeFromEventModal() {
+      const sel = document.getElementById('eventTimeSelect');
+      const inp = document.getElementById('eventTimeInput');
+      if (!sel) return '';
+      if (sel.value === '__custom__') return (inp?.value || '').trim();
+      return sel.value;
+    }
+
+    const PRESET_EVENT_GRADES = new Set(['유치원', '전교생', '1학년', '2학년', '3학년', '4학년', '5학년', '6학년', '교직원']);
+    function applyGradesToEventModal(grades) {
+      const list = Array.isArray(grades) ? grades.map(g => String(g || '').trim()).filter(Boolean) : [];
+      const presetSet = new Set(list.filter(g => PRESET_EVENT_GRADES.has(g)));
+      const customList = list.filter(g => !PRESET_EVENT_GRADES.has(g));
+      document.querySelectorAll('input[name="eventGrade"]').forEach(chk => {
+        chk.checked = presetSet.has(chk.value);
+      });
+      const customChk = document.getElementById('eventGradeCustomChk');
+      const customInp = document.getElementById('eventGradeCustomInput');
+      if (customChk && customInp) {
+        if (customList.length) {
+          customChk.checked = true;
+          customInp.value = customList.join(', ');
+          customInp.classList.remove('hidden');
+        } else {
+          customChk.checked = false;
+          customInp.value = '';
+          customInp.classList.add('hidden');
+        }
+      }
+    }
+    function readGradesFromEventModal() {
+      const grades = Array.from(document.querySelectorAll('input[name="eventGrade"]:checked')).map(el => el.value);
+      const customChk = document.getElementById('eventGradeCustomChk');
+      const customInp = document.getElementById('eventGradeCustomInput');
+      if (customChk && customChk.checked && customInp) {
+        customInp.value.split(',').map(s => s.trim()).filter(Boolean).forEach(val => {
+          if (!grades.includes(val)) grades.push(val);
+        });
+      }
+      return grades;
+    }
     function openEventModal(ev = null) {
       document.getElementById('eventModalTitle').textContent = ev ? '일과운영 수정' : '일과운영 등록';
       document.getElementById('eventIdInput').value = ev ? ev.id : '';
       document.getElementById('eventDateInput').value = ev ? ev.date : state.selectedDate;
+      document.getElementById('eventEndDateInput').value = ev ? (ev.endDate || '') : '';
       document.getElementById('eventCategoryInput').value = ev ? ev.category : '교육활동';
       document.getElementById('eventTitleInput').value = ev ? ev.title : '';
-      document.getElementById('eventTimeInput').value = ev ? (ev.time || '') : '';
+      applyTimeToEventModal(ev ? (ev.time || '') : '');
       document.getElementById('eventManagerInput').value = ev ? (ev.manager || '') : '';
       document.getElementById('eventNoteInput').value = ev ? (ev.note || '') : '';
-      const gSet = new Set(ev?.grades || []);
-      document.querySelectorAll('.event-grade-chk').forEach(chk => { chk.checked = gSet.has(chk.value); });
+      document.getElementById('eventHistoryPanel').classList.add('hidden');
+      applyGradesToEventModal(ev ? ev.grades : []);
       openModal('eventModal');
+    }
+    function renderEventHistory() {
+      const panel = document.getElementById('eventHistoryPanel');
+      const targetDate = document.getElementById('eventDateInput').value || state.selectedDate;
+      const prevDate = getPreviousGuidanceDate(targetDate);
+      const prevDow = WEEKDAYS_KO[parseDate(prevDate).getDay()];
+      const items = sortEventsByTimeAndOrder(state.events.filter(ev => ev && isItemOnDate(ev, prevDate) && String(ev.title || '').trim()));
+      panel.innerHTML = items.length === 0
+        ? `<div class="text-[11px] text-slate-400 p-2 text-center">${escapeHtml(prevDate)} (${prevDow})에 작성된 일과운영이 없습니다.</div>`
+        : `<div class="text-[10px] font-bold text-slate-500 px-1 pb-0.5">${escapeHtml(prevDate)} (${prevDow}) 내용</div>` + items.map(ev => `<button type="button" data-copy-event="${escapeHtml(ev.id)}" class="w-full text-left p-2 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 text-[11px] cursor-pointer"><div class="text-slate-400">${escapeHtml(ev.category)}${ev.time ? ` · ${escapeHtml(ev.time)}` : ''}${ev.manager ? ` · ${escapeHtml(ev.manager)}` : ''}</div><div class="font-bold text-slate-800">${escapeHtml(ev.title)}</div>${ev.note ? `<div class="text-slate-500">${escapeHtml(ev.note)}</div>` : ''}</button>`).join('');
+    }
+    function renderMemoHistory() {
+      const panel = document.getElementById('memoHistoryPanel');
+      const targetDate = document.getElementById('memoDateInput').value || state.selectedDate;
+      const prevDate = getPreviousGuidanceDate(targetDate);
+      const prevDow = WEEKDAYS_KO[parseDate(prevDate).getDay()];
+      const items = sortByOrder(state.memos.filter(m => m && isItemOnDate(m, prevDate) && String(m.content || '').trim()));
+      panel.innerHTML = items.length === 0
+        ? `<div class="text-[11px] text-slate-400 p-2 text-center">${escapeHtml(prevDate)} (${prevDow})에 작성된 전달사항이 없습니다.</div>`
+        : `<div class="text-[10px] font-bold text-slate-500 px-1 pb-0.5">${escapeHtml(prevDate)} (${prevDow}) 내용</div>` + items.map(m => `<button type="button" data-copy-memo="${escapeHtml(m.id)}" class="w-full text-left p-2 rounded-lg bg-white border border-slate-200 hover:border-amber-400 text-[11px] cursor-pointer"><div class="text-slate-400">${escapeHtml(m.date)} ${m.author ? `· ${escapeHtml(m.author)}` : ''}</div><div class="text-slate-800 whitespace-pre-line">${escapeHtml(m.content)}</div></button>`).join('');
     }
     function renderGuidanceHistory() {
       const panel = document.getElementById('guidanceHistoryPanel');
       const targetDate = document.getElementById('guidanceDateInput').value || state.selectedDate;
       const prevDate = getPreviousGuidanceDate(targetDate);
       const prevDow = WEEKDAYS_KO[parseDate(prevDate).getDay()];
-      const items = state.guidances.filter(g => g && g.date === prevDate && String(g.content || '').trim());
+      const items = sortByOrder(state.guidances.filter(g => g && isItemOnDate(g, prevDate) && String(g.content || '').trim()));
       panel.innerHTML = items.length === 0
         ? `<div class="text-[11px] text-slate-400 p-2 text-center">${escapeHtml(prevDate)} (${prevDow})에 작성된 학생생활지도가 없습니다.</div>`
         : `<div class="text-[10px] font-bold text-slate-500 px-1 pb-0.5">${escapeHtml(prevDate)} (${prevDow}) 내용</div>` + items.map(g => `<button type="button" data-copy-guidance="${escapeHtml(g.id)}" class="w-full text-left p-2 rounded-lg bg-white border border-slate-200 hover:border-violet-400 text-[11px] cursor-pointer"><div class="text-slate-400">${escapeHtml(g.date)} ${g.author ? `· ${escapeHtml(g.author)}` : ''}</div><div class="text-slate-800 whitespace-pre-line">${escapeHtml(g.content)}</div></button>`).join('');
@@ -3016,161 +3075,272 @@
         enterAppShell(true);
         showToast('관리자 미리보기 체험 모드로 진입했습니다.', 'success');
       });
+
+      // 상단 헤더 / 검색 / 날짜 / 보기 탭 / 분류 필터
       document.getElementById('btnAdminLoginHeader').addEventListener('click', () => {
         setupAuthGateUI();
         document.getElementById('authGateError').classList.add('hidden');
-        document.getElementById('authGateOverlay').classList.remove('hidden');
+        document.getElementById('authGatePassword').value = '';
+        openModal('authGateOverlay');
       });
       document.getElementById('btnLogout').addEventListener('click', handleLogout);
-
-      // 상단 컨트롤
-      document.getElementById('btnOpenSearchBar').addEventListener('click', () => document.getElementById('searchBarWrap').classList.toggle('hidden'));
-      document.getElementById('globalSearchInput').addEventListener('input', e => { state.searchQuery = e.target.value; renderAll(); });
-      document.getElementById('btnClearSearch').addEventListener('click', () => { state.searchQuery = ''; document.getElementById('globalSearchInput').value = ''; renderAll(); });
-      document.querySelectorAll('.view-tab-btn').forEach(btn => btn.addEventListener('click', () => { state.viewMode = btn.dataset.view; renderAll(); }));
-      document.querySelectorAll('.cat-filter-btn').forEach(btn => btn.addEventListener('click', () => { state.categoryFilter = btn.dataset.cat; renderAll(); }));
+      document.getElementById('btnOpenSearchBar').addEventListener('click', () => {
+        const wrap = document.getElementById('searchBarWrap');
+        wrap.classList.toggle('hidden');
+        if (!wrap.classList.contains('hidden')) document.getElementById('globalSearchInput').focus();
+      });
+      document.getElementById('globalSearchInput').addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        renderAll();
+      });
+      document.getElementById('btnClearSearch').addEventListener('click', () => {
+        state.searchQuery = '';
+        document.getElementById('globalSearchInput').value = '';
+        renderAll();
+      });
+      document.querySelectorAll('.view-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.viewMode = btn.dataset.view;
+          renderAll();
+        });
+      });
+      document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.categoryFilter = btn.dataset.cat;
+          renderAll();
+        });
+      });
       document.getElementById('btnPrevPeriod').addEventListener('click', () => {
+        const d = parseDate(state.selectedDate);
         if (state.viewMode === 'day') state.selectedDate = addDays(state.selectedDate, -1);
         else if (state.viewMode === 'week') state.selectedDate = addDays(state.selectedDate, -7);
-        else { const d = parseDate(state.selectedDate); d.setDate(1); d.setMonth(d.getMonth() - 1); state.selectedDate = formatDate(d); }
+        else { d.setDate(1); d.setMonth(d.getMonth() - 1); state.selectedDate = formatDate(d); }
         renderAll();
       });
       document.getElementById('btnNextPeriod').addEventListener('click', () => {
+        const d = parseDate(state.selectedDate);
         if (state.viewMode === 'day') state.selectedDate = addDays(state.selectedDate, 1);
         else if (state.viewMode === 'week') state.selectedDate = addDays(state.selectedDate, 7);
-        else { const d = parseDate(state.selectedDate); d.setDate(1); d.setMonth(d.getMonth() + 1); state.selectedDate = formatDate(d); }
+        else { d.setDate(1); d.setMonth(d.getMonth() + 1); state.selectedDate = formatDate(d); }
         renderAll();
       });
-      document.getElementById('btnGoToday').addEventListener('click', () => { state.selectedDate = formatDate(new Date()); renderAll(); });
+      document.getElementById('btnGoToday').addEventListener('click', () => {
+        state.selectedDate = formatDate(new Date());
+        renderAll();
+      });
 
-      // 추가 버튼
-      document.getElementById('btnAddEventCard').addEventListener('click', () => requireAdmin('일과운영 등록') && openEventModal());
-      document.getElementById('btnMobileFab').addEventListener('click', () => requireAdmin('일과운영 등록') && openEventModal());
-      document.getElementById('btnAddTrip').addEventListener('click', () => { if (!requireAdmin('출장 등록')) return; document.getElementById('tripDateInput').value = state.selectedDate; document.getElementById('tripNameInput').value = ''; document.getElementById('tripTimeInput').value = ''; document.getElementById('tripReasonInput').value = ''; openModal('tripModal'); });
-      document.getElementById('btnAddSub').addEventListener('click', () => { if (!requireAdmin('보결 등록')) return; document.getElementById('subDateInput').value = state.selectedDate; document.getElementById('subPeriodInput').value = ''; document.getElementById('subTeacherInput').value = ''; document.getElementById('subTargetInput').value = ''; document.getElementById('subNoteInput').value = ''; openModal('subModal'); });
-      document.getElementById('btnAddMemo').addEventListener('click', () => { if (!requireAdmin('전달사항 등록')) return; document.getElementById('memoDateInput').value = state.selectedDate; document.getElementById('memoAuthorInput').value = ''; document.getElementById('memoContentInput').value = ''; openModal('memoModal'); });
-      document.getElementById('btnAddGuidance').addEventListener('click', () => { if (!requireAdmin('학생생활지도 등록')) return; document.getElementById('guidanceDateInput').value = state.selectedDate; document.getElementById('guidanceAuthorInput').value = ''; document.getElementById('guidanceContentInput').value = ''; document.getElementById('guidanceHistoryPanel').classList.add('hidden'); openModal('guidanceModal'); });
-      function openFixedEventModal() {
-        if (!requireAdmin('일과운영 고정값 설정')) return;
-        document.getElementById('fixedEventCategoryInput').value = state.fixedEvent?.category || '교육활동';
-        document.getElementById('fixedEventTitleInput').value = state.fixedEvent?.title || '';
-        document.getElementById('fixedEventTimeInput').value = state.fixedEvent?.time || '';
-        document.getElementById('fixedEventManagerInput').value = state.fixedEvent?.manager || '';
-        document.getElementById('fixedEventNoteInput').value = state.fixedEvent?.note || '';
-        openModal('fixedEventModal');
-      }
-      function openFixedMemoModal() {
-        if (!requireAdmin('전달사항 고정값 설정')) return;
-        document.getElementById('fixedMemoAuthorInput').value = state.fixedMemo?.author || '';
-        document.getElementById('fixedMemoContentInput').value = state.fixedMemo?.content || '';
-        openModal('fixedMemoModal');
-      }
-      function openFixedGuidanceModal() {
-        if (!requireAdmin('학생생활지도 고정값 설정')) return;
-        document.getElementById('fixedGuidanceAuthorInput').value = state.fixedGuidance?.author || '';
-        document.getElementById('fixedGuidanceContentInput').value = state.fixedGuidance?.content || '';
-        openModal('fixedGuidanceModal');
-      }
-      document.getElementById('btnOpenFixedEvent').addEventListener('click', openFixedEventModal);
-      document.getElementById('btnOpenFixedMemo').addEventListener('click', openFixedMemoModal);
-      document.getElementById('btnOpenFixedGuidance').addEventListener('click', openFixedGuidanceModal);
+      // 일과운영 / 출장 / 보결 / 모바일 FAB + 추가 버튼
+      document.getElementById('btnAddEventCard').addEventListener('click', () => {
+        if (!requireAdmin('일과운영 등록')) return;
+        openEventModal(null);
+      });
+      document.getElementById('btnMobileFab').addEventListener('click', () => {
+        if (!requireAdmin('일과운영 등록')) return;
+        openEventModal(null);
+      });
+      document.getElementById('btnAddTrip').addEventListener('click', () => {
+        if (!requireAdmin('출장·연수 등록')) return;
+        document.getElementById('tripIdInput').value = '';
+        document.getElementById('tripDateInput').value = state.selectedDate;
+        document.getElementById('tripTypeInput').value = '출장';
+        document.getElementById('tripNameInput').value = '';
+        document.getElementById('tripTimeInput').value = '';
+        document.getElementById('tripReasonInput').value = '';
+        openModal('tripModal');
+      });
+      document.getElementById('tripForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!requireAdmin('출장·연수 저장')) return;
+        const id = document.getElementById('tripIdInput').value || uid('tr');
+        const item = {
+          id,
+          date: document.getElementById('tripDateInput').value,
+          type: document.getElementById('tripTypeInput').value,
+          name: document.getElementById('tripNameInput').value.trim(),
+          time: document.getElementById('tripTimeInput').value.trim(),
+          reason: document.getElementById('tripReasonInput').value.trim()
+        };
+        const idx = state.trips.findIndex(x => x.id === id);
+        if (idx >= 0) state.trips[idx] = item; else state.trips.push(item);
+        saveCoreStateToCloud(); closeModal('tripModal'); renderAll(); showToast('출장·연수를 저장했습니다.', 'success');
+      });
+      document.getElementById('btnAddSub').addEventListener('click', () => {
+        if (!requireAdmin('보결 등록')) return;
+        document.getElementById('subIdInput').value = '';
+        document.getElementById('subDateInput').value = state.selectedDate;
+        document.getElementById('subPeriodInput').value = '';
+        document.getElementById('subTeacherInput').value = '';
+        document.getElementById('subTargetInput').value = '';
+        document.getElementById('subNoteInput').value = '';
+        openModal('subModal');
+      });
+      document.getElementById('subForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!requireAdmin('보결 저장')) return;
+        const id = document.getElementById('subIdInput').value || uid('sb');
+        const item = {
+          id,
+          date: document.getElementById('subDateInput').value,
+          period: document.getElementById('subPeriodInput').value.trim(),
+          teacher: document.getElementById('subTeacherInput').value.trim(),
+          target: document.getElementById('subTargetInput').value.trim(),
+          note: document.getElementById('subNoteInput').value.trim()
+        };
+        const idx = state.subs.findIndex(x => x.id === id);
+        if (idx >= 0) state.subs[idx] = item; else state.subs.push(item);
+        saveCoreStateToCloud(); closeModal('subModal'); renderAll(); showToast('보결을 저장했습니다.', 'success');
+      });
 
-      // 고정값 폼 저장 / 해제
-      document.getElementById('fixedEventForm').addEventListener('submit', e => {
+      document.getElementById('btnAddMemo').addEventListener('click', () => {
+        if (!requireAdmin('전달사항 등록')) return;
+        document.getElementById('memoIdInput').value = '';
+        document.getElementById('memoDateInput').value = state.selectedDate;
+        document.getElementById('memoEndDateInput').value = '';
+        document.getElementById('memoAuthorInput').value = '';
+        document.getElementById('memoContentInput').value = '';
+        document.getElementById('memoHistoryPanel').classList.add('hidden');
+        openModal('memoModal');
+      });
+      document.getElementById('btnAddGuidance').addEventListener('click', () => {
+        if (!requireAdmin('학생생활지도 등록')) return;
+        document.getElementById('guidanceIdInput').value = '';
+        document.getElementById('guidanceDateInput').value = state.selectedDate;
+        document.getElementById('guidanceEndDateInput').value = '';
+        document.getElementById('guidanceAuthorInput').value = '';
+        document.getElementById('guidanceContentInput').value = '';
+        document.getElementById('guidanceHistoryPanel').classList.add('hidden');
+        openModal('guidanceModal');
+      });
+      document.getElementById('guidanceForm').addEventListener('submit', e => {
         e.preventDefault();
-        if (!requireAdmin('일과운영 고정값 설정')) return;
-        state.fixedEvent = {
-          category: document.getElementById('fixedEventCategoryInput').value || '교육활동',
-          title: document.getElementById('fixedEventTitleInput').value.trim(),
-          time: document.getElementById('fixedEventTimeInput').value.trim(),
-          manager: document.getElementById('fixedEventManagerInput').value.trim(),
-          note: document.getElementById('fixedEventNoteInput').value.trim()
+        if (!requireAdmin('학생생활지도 저장')) return;
+        const id = document.getElementById('guidanceIdInput').value || uid('gd');
+        const startDate = document.getElementById('guidanceDateInput').value;
+        let endDate = document.getElementById('guidanceEndDateInput').value.trim();
+        if (endDate && endDate < startDate) endDate = startDate;
+        const existing = state.guidances.find(x => x.id === id);
+        const item = {
+          id,
+          date: startDate,
+          ...(endDate && endDate > startDate ? { endDate } : {}),
+          author: document.getElementById('guidanceAuthorInput').value.trim(),
+          content: document.getElementById('guidanceContentInput').value.trim(),
+          isGuest: Boolean(existing?.isGuest),
+          ...(existing && typeof existing.order === 'number' ? { order: existing.order } : {})
         };
-        saveCoreStateToCloud(); closeModal('fixedEventModal'); renderAll();
-        showToast(state.fixedEvent.title ? '일과운영 고정값이 저장되었습니다.' : '일과운영 고정값이 해제되었습니다.', 'success');
+        const idx = state.guidances.findIndex(x => x.id === id);
+        if (idx >= 0) state.guidances[idx] = item; else state.guidances.push(item);
+        saveGuidanceToCloud(item);
+        closeModal('guidanceModal');
+        renderAll();
+        showToast('학생생활지도를 저장했습니다.', 'success');
       });
-      document.getElementById('btnClearFixedEvent').addEventListener('click', () => {
-        if (!requireAdmin('일과운영 고정값 해제')) return;
-        state.fixedEvent = { category: '교육활동', title: '', time: '', manager: '', note: '' };
-        saveCoreStateToCloud(); closeModal('fixedEventModal'); renderAll();
-        showToast('일과운영 고정값이 해제되었습니다.', 'info');
-      });
-      document.getElementById('fixedMemoForm').addEventListener('submit', e => {
+      document.getElementById('memoForm').addEventListener('submit', e => {
         e.preventDefault();
-        if (!requireAdmin('전달사항 고정값 설정')) return;
-        state.fixedMemo = {
-          author: document.getElementById('fixedMemoAuthorInput').value.trim(),
-          content: document.getElementById('fixedMemoContentInput').value.trim()
+        if (!requireAdmin('전달사항 저장')) return;
+        const id = document.getElementById('memoIdInput').value || uid('mm');
+        const startDate = document.getElementById('memoDateInput').value;
+        let endDate = document.getElementById('memoEndDateInput').value.trim();
+        if (endDate && endDate < startDate) endDate = startDate;
+        const existing = state.memos.find(x => x.id === id);
+        const item = {
+          id,
+          date: startDate,
+          ...(endDate && endDate > startDate ? { endDate } : {}),
+          author: document.getElementById('memoAuthorInput').value.trim(),
+          content: document.getElementById('memoContentInput').value.trim(),
+          isGuest: Boolean(existing?.isGuest),
+          ...(existing && typeof existing.order === 'number' ? { order: existing.order } : {})
         };
-        saveCoreStateToCloud(); closeModal('fixedMemoModal'); renderAll();
-        showToast(state.fixedMemo.content ? '전달사항 고정값이 저장되었습니다.' : '전달사항 고정값이 해제되었습니다.', 'success');
-      });
-      document.getElementById('btnClearFixedMemo').addEventListener('click', () => {
-        if (!requireAdmin('전달사항 고정값 해제')) return;
-        state.fixedMemo = { author: '', content: '' };
-        saveCoreStateToCloud(); closeModal('fixedMemoModal'); renderAll();
-        showToast('전달사항 고정값이 해제되었습니다.', 'info');
-      });
-      document.getElementById('fixedGuidanceForm').addEventListener('submit', e => {
-        e.preventDefault();
-        if (!requireAdmin('학생생활지도 고정값 설정')) return;
-        state.fixedGuidance = {
-          author: document.getElementById('fixedGuidanceAuthorInput').value.trim(),
-          content: document.getElementById('fixedGuidanceContentInput').value.trim()
-        };
-        saveCoreStateToCloud(); closeModal('fixedGuidanceModal'); renderAll();
-        showToast(state.fixedGuidance.content ? '학생생활지도 고정값이 저장되었습니다.' : '학생생활지도 고정값이 해제되었습니다.', 'success');
-      });
-      document.getElementById('btnClearFixedGuidance').addEventListener('click', () => {
-        if (!requireAdmin('학생생활지도 고정값 해제')) return;
-        state.fixedGuidance = { author: '', content: '' };
-        saveCoreStateToCloud(); closeModal('fixedGuidanceModal'); renderAll();
-        showToast('학생생활지도 고정값이 해제되었습니다.', 'info');
+        const idx = state.memos.findIndex(x => x.id === id);
+        if (idx >= 0) state.memos[idx] = item; else state.memos.push(item);
+        saveMemoToCloud(item);
+        closeModal('memoModal');
+        renderAll();
+        showToast('전달사항을 저장했습니다.', 'success');
       });
 
       // 폼 저장
+      document.getElementById('eventTimeSelect').addEventListener('change', e => {
+        const inp = document.getElementById('eventTimeInput');
+        if (e.target.value === '__custom__') {
+          inp.classList.remove('hidden');
+          inp.focus();
+        } else {
+          inp.classList.add('hidden');
+        }
+      });
+      document.getElementById('eventGradeCustomChk').addEventListener('change', e => {
+        const inp = document.getElementById('eventGradeCustomInput');
+        if (e.target.checked) {
+          inp.classList.remove('hidden');
+          inp.focus();
+        } else {
+          inp.value = '';
+          inp.classList.add('hidden');
+        }
+      });
       document.getElementById('eventForm').addEventListener('submit', e => {
         e.preventDefault();
         if (!requireAdmin('일과운영 저장')) return;
         const id = document.getElementById('eventIdInput').value || uid('ev');
-        const grades = Array.from(document.querySelectorAll('.event-grade-chk:checked')).map(c => c.value);
+        const startDate = document.getElementById('eventDateInput').value;
+        let endDate = document.getElementById('eventEndDateInput').value.trim();
+        if (endDate && endDate < startDate) endDate = startDate;
+        const grades = readGradesFromEventModal();
+        const existing = state.events.find(x => x.id === id);
         const item = {
-          id, date: document.getElementById('eventDateInput').value,
+          id, date: startDate,
+          ...(endDate && endDate > startDate ? { endDate } : {}),
           category: document.getElementById('eventCategoryInput').value,
           title: document.getElementById('eventTitleInput').value.trim(),
-          time: document.getElementById('eventTimeInput').value.trim(),
+          time: readTimeFromEventModal(),
           manager: document.getElementById('eventManagerInput').value.trim(),
-          grades, note: document.getElementById('eventNoteInput').value.trim()
+          grades, note: document.getElementById('eventNoteInput').value.trim(),
+          ...(existing && typeof existing.order === 'number' ? { order: existing.order } : {})
         };
         const idx = state.events.findIndex(x => x.id === id);
         if (idx >= 0) state.events[idx] = item; else state.events.push(item);
         saveCoreStateToCloud(); closeModal('eventModal'); renderAll(); showToast('일과운영을 저장했습니다.', 'success');
       });
-      document.getElementById('tripForm').addEventListener('submit', e => {
-        e.preventDefault();
-        if (!requireAdmin('출장 저장')) return;
-        state.trips.push({ id: uid('tr'), date: document.getElementById('tripDateInput').value, type: document.getElementById('tripTypeInput').value, name: document.getElementById('tripNameInput').value.trim(), time: document.getElementById('tripTimeInput').value.trim(), reason: document.getElementById('tripReasonInput').value.trim() });
-        saveCoreStateToCloud(); closeModal('tripModal'); renderAll(); showToast('출장·연수를 저장했습니다.', 'success');
+      document.getElementById('btnToggleEventHistory').addEventListener('click', () => {
+        const panel = document.getElementById('eventHistoryPanel');
+        if (panel.classList.contains('hidden')) { renderEventHistory(); panel.classList.remove('hidden'); }
+        else panel.classList.add('hidden');
       });
-      document.getElementById('subForm').addEventListener('submit', e => {
-        e.preventDefault();
-        if (!requireAdmin('보결 저장')) return;
-        state.subs.push({ id: uid('sb'), date: document.getElementById('subDateInput').value, period: document.getElementById('subPeriodInput').value.trim(), teacher: document.getElementById('subTeacherInput').value.trim(), target: document.getElementById('subTargetInput').value.trim(), note: document.getElementById('subNoteInput').value.trim() });
-        saveCoreStateToCloud(); closeModal('subModal'); renderAll(); showToast('보결을 저장했습니다.', 'success');
+      document.getElementById('eventDateInput').addEventListener('change', () => {
+        const panel = document.getElementById('eventHistoryPanel');
+        if (!panel.classList.contains('hidden')) renderEventHistory();
       });
-      document.getElementById('memoForm').addEventListener('submit', e => {
-        e.preventDefault();
-        if (!requireAdmin('전달사항 저장')) return;
-        const newMemo = { id: uid('mm'), date: document.getElementById('memoDateInput').value, author: document.getElementById('memoAuthorInput').value.trim(), content: document.getElementById('memoContentInput').value.trim(), isGuest: false };
-        state.memos.push(newMemo);
-        saveMemoToCloud(newMemo); closeModal('memoModal'); renderAll(); showToast('전달사항을 저장했습니다.', 'success');
+      document.getElementById('eventHistoryPanel').addEventListener('click', e => {
+        const btn = e.target.closest('[data-copy-event]'); if (!btn) return;
+        const ev = state.events.find(x => x.id === btn.dataset.copyEvent); if (!ev) return;
+        document.getElementById('eventCategoryInput').value = ev.category || '교육활동';
+        document.getElementById('eventTitleInput').value = ev.title || '';
+        applyTimeToEventModal(ev.time || '');
+        document.getElementById('eventManagerInput').value = ev.manager || '';
+        document.getElementById('eventNoteInput').value = ev.note || '';
+        applyGradesToEventModal(ev.grades);
+        document.getElementById('eventHistoryPanel').classList.add('hidden');
+        showToast('선택한 일과운영을 불러왔습니다.', 'success');
       });
-      document.getElementById('guidanceForm').addEventListener('submit', e => {
-        e.preventDefault();
-        if (!requireAdmin('학생생활지도 저장')) return;
-        const newGuidance = { id: uid('gd'), date: document.getElementById('guidanceDateInput').value, author: document.getElementById('guidanceAuthorInput').value.trim(), content: document.getElementById('guidanceContentInput').value.trim() };
-        state.guidances.push(newGuidance);
-        saveGuidanceToCloud(newGuidance); closeModal('guidanceModal'); renderAll(); showToast('학생생활지도를 저장했습니다.', 'success');
+      document.getElementById('btnToggleMemoHistory').addEventListener('click', () => {
+        const panel = document.getElementById('memoHistoryPanel');
+        if (panel.classList.contains('hidden')) { renderMemoHistory(); panel.classList.remove('hidden'); }
+        else panel.classList.add('hidden');
+      });
+      document.getElementById('memoDateInput').addEventListener('change', () => {
+        const panel = document.getElementById('memoHistoryPanel');
+        if (!panel.classList.contains('hidden')) renderMemoHistory();
+      });
+      document.getElementById('memoHistoryPanel').addEventListener('click', e => {
+        const btn = e.target.closest('[data-copy-memo]'); if (!btn) return;
+        const m = state.memos.find(x => x.id === btn.dataset.copyMemo); if (!m) return;
+        const ta = document.getElementById('memoContentInput');
+        ta.value = ta.value.trim() ? `${ta.value.trim()}\n${m.content}` : m.content;
+        if (m.author && !document.getElementById('memoAuthorInput').value.trim()) document.getElementById('memoAuthorInput').value = m.author;
+        document.getElementById('memoHistoryPanel').classList.add('hidden');
+        showToast('선택한 내용을 불러왔습니다.', 'success');
       });
       document.getElementById('btnToggleGuidanceHistory').addEventListener('click', () => {
         const panel = document.getElementById('guidanceHistoryPanel');
@@ -3193,9 +3363,6 @@
 
       // 위임 클릭 (수정 / 삭제 / 주간·월간 날짜 선택)
       document.body.addEventListener('click', e => {
-        if (e.target.closest('#btnEditFixedEventInline')) { openFixedEventModal(); return; }
-        if (e.target.closest('#btnEditFixedMemoInline')) { openFixedMemoModal(); return; }
-        if (e.target.closest('#btnEditFixedGuidanceInline')) { openFixedGuidanceModal(); return; }
         const moveEv = e.target.closest('[data-move-event]');
         if (moveEv) { moveItemInDate('events', moveEv.dataset.moveEvent, Number(moveEv.dataset.dir)); return; }
         const moveMm = e.target.closest('[data-move-memo]');
@@ -3203,23 +3370,54 @@
         const moveGd = e.target.closest('[data-move-guidance]');
         if (moveGd) { moveItemInDate('guidances', moveGd.dataset.moveGuidance, Number(moveGd.dataset.dir)); return; }
         const editEv = e.target.closest('[data-edit-event]');
-        if (editEv && requireAdmin('일과운영 수정')) { const ev = state.events.find(x => x.id === editEv.dataset.editEvent); if (ev) openEventModal(ev); return; }
+        if (editEv && requireAdmin('일과운영 수정')) {
+          const ev = state.events.find(x => x.id === editEv.dataset.editEvent);
+          if (ev) openEventModal(ev);
+          return;
+        }
+        const editMm = e.target.closest('[data-edit-memo]');
+        if (editMm && requireAdmin('전달사항 수정')) {
+          const m = state.memos.find(x => x.id === editMm.dataset.editMemo);
+          if (m) {
+            document.getElementById('memoIdInput').value = m.id;
+            document.getElementById('memoDateInput').value = m.date;
+            document.getElementById('memoEndDateInput').value = m.endDate || '';
+            document.getElementById('memoAuthorInput').value = m.author || '';
+            document.getElementById('memoContentInput').value = m.content || '';
+            document.getElementById('memoHistoryPanel').classList.add('hidden');
+            openModal('memoModal');
+          }
+          return;
+        }
+        const editGd = e.target.closest('[data-edit-guidance]');
+        if (editGd && requireAdmin('학생생활지도 수정')) {
+          const g = state.guidances.find(x => x.id === editGd.dataset.editGuidance);
+          if (g) {
+            document.getElementById('guidanceIdInput').value = g.id;
+            document.getElementById('guidanceDateInput').value = g.date;
+            document.getElementById('guidanceEndDateInput').value = g.endDate || '';
+            document.getElementById('guidanceAuthorInput').value = g.author || '';
+            document.getElementById('guidanceContentInput').value = g.content || '';
+            document.getElementById('guidanceHistoryPanel').classList.add('hidden');
+            openModal('guidanceModal');
+          }
+          return;
+        }
         const delEv = e.target.closest('[data-delete-event]');
         if (delEv && requireAdmin('일과운영 삭제')) {
-          openConfirmModal('일과운영 삭제', '이 일과운영을 삭제하시겠습니까?', () => { state.events = state.events.filter(x => x.id !== delEv.dataset.deleteEvent); saveCoreStateToCloud(); renderAll(); showToast('삭제했습니다.', 'success'); });
-          return;
+          const evId = delEv.dataset.deleteEvent;
+          state.events = state.events.filter(x => x.id !== evId);
+          saveCoreStateToCloud(); renderAll(); showToast('삭제했습니다.', 'success'); return;
         }
         const delTr = e.target.closest('[data-delete-trip]');
         if (delTr && requireAdmin('출장 삭제')) {
           const id = delTr.dataset.deleteTrip;
           const target = state.trips.find(x => x.id === id);
           if (target && target.source === 'subBoard') {
-            openConfirmModal('출장·보결 연동 삭제', '보결·출장 현황 보드에서 연동된 일정입니다. 원본 일정도 함께 삭제하시겠습니까?', () => {
-              const prev = state.subBoardEvents;
-              state.subBoardEvents = state.subBoardEvents.filter(ev => ev.id !== target.subBoardEventId);
-              syncSubBoardEventsToCloud(prev, state.subBoardEvents);
-              showToast('원본 일정을 삭제했습니다.', 'success');
-            });
+            const prev = state.subBoardEvents;
+            state.subBoardEvents = state.subBoardEvents.filter(ev => ev.id !== target.subBoardEventId);
+            syncSubBoardEventsToCloud(prev, state.subBoardEvents);
+            showToast('출장 일정을 삭제했습니다.', 'success');
           } else {
             state.trips = state.trips.filter(x => x.id !== id);
             saveCoreStateToCloud(); renderAll(); showToast('삭제했습니다.', 'success');
@@ -3408,15 +3606,6 @@
             state.subs = Array.isArray(p.subs) ? p.subs : state.subs;
             state.memos = Array.isArray(p.memos) ? p.memos : state.memos;
             state.guidances = Array.isArray(p.guidances) ? p.guidances : state.guidances;
-            if (p.fixedEvent && typeof p.fixedEvent === 'object') {
-              state.fixedEvent = { category: String(p.fixedEvent.category || '교육활동'), title: String(p.fixedEvent.title || ''), time: String(p.fixedEvent.time || ''), manager: String(p.fixedEvent.manager || ''), note: String(p.fixedEvent.note || '') };
-            }
-            if (p.fixedMemo && typeof p.fixedMemo === 'object') {
-              state.fixedMemo = { author: String(p.fixedMemo.author || ''), content: String(p.fixedMemo.content || '') };
-            }
-            if (p.fixedGuidance && typeof p.fixedGuidance === 'object') {
-              state.fixedGuidance = { author: String(p.fixedGuidance.author || ''), content: String(p.fixedGuidance.content || '') };
-            }
             if (Array.isArray(p.subBoardEvents)) state.subBoardEvents = p.subBoardEvents;
             syncSubBoardToDailyLists();
             saveLocalData(); renderAll(); pushAllDataToCloud(); showToast('백업을 복구했습니다.', 'success');
