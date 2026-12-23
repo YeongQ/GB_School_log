@@ -32,6 +32,7 @@
     .nl-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 16px; font-size: 12px; }
     .nl-th { background: #f1f5f9; border: 1px solid #94a3b8; padding: 7px 8px; text-align: center; font-weight: 700; color: #0f172a; }
     .nl-td { border: 1px solid #94a3b8; padding: 7px 8px; vertical-align: middle; word-break: break-word; color: #0f172a; }
+    .nl-td-custom { background: #fefce8; white-space: pre-line; }
     .nl-center { text-align: center; }
     .nl-strong { font-weight: 600; }
     .nl-empty { padding: 18px 8px; color: #94a3b8; }
@@ -708,9 +709,10 @@
             <div class="flex items-center gap-1.5">
               <button id="btnNewsletterSelectAll" type="button" class="px-2 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-bold text-slate-700 cursor-pointer">전체 선택</button>
               <button id="btnNewsletterDeselectAll" type="button" class="px-2 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-bold text-slate-700 cursor-pointer">전체 해제</button>
+              <button id="btnNewsletterAddBlank" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer">+ 빈칸 추가</button>
             </div>
           </div>
-          <div id="newsletterEventSelectList" class="max-h-36 overflow-y-auto space-y-1.5 pr-1"></div>
+          <div id="newsletterEventSelectList" class="max-h-48 overflow-y-auto space-y-1.5 pr-1"></div>
         </div>
         <div id="newsletterPreviewSheet" class="p-6 rounded-xl border border-slate-300 bg-white text-slate-900 space-y-4"></div>
         <textarea id="newsletterFooterInput" rows="2" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" placeholder="하단 안내/유의사항">※ 학교 사정에 따라 일부 일정은 변경될 수 있습니다.</textarea>
@@ -841,6 +843,7 @@
       guidances: [],
       subBoardEvents: [],
       newsletterExcludedIds: [],
+      newsletterCustomRows: [],
       isAdmin: false
     };
 
@@ -1156,6 +1159,8 @@
         state.memos = Array.isArray(p.memos) ? p.memos : [];
         state.guidances = Array.isArray(p.guidances) ? p.guidances : [];
         state.subBoardEvents = Array.isArray(p.subBoardEvents) ? p.subBoardEvents : [];
+        state.newsletterExcludedIds = Array.isArray(p.newsletterExcludedIds) ? p.newsletterExcludedIds : [];
+        state.newsletterCustomRows = Array.isArray(p.newsletterCustomRows) ? p.newsletterCustomRows : [];
         syncSubBoardToDailyLists();
       } catch (_) {}
     }
@@ -1167,7 +1172,9 @@
         subs: state.subs,
         memos: state.memos,
         guidances: state.guidances,
-        subBoardEvents: state.subBoardEvents
+        subBoardEvents: state.subBoardEvents,
+        newsletterExcludedIds: state.newsletterExcludedIds,
+        newsletterCustomRows: state.newsletterCustomRows
       }));
     }
 
@@ -1907,19 +1914,32 @@
       const subs = state.subs.filter(s => s.date === dateStr);
       const memos = sortByOrder(state.memos.filter(m => isItemOnDate(m, dateStr)));
       const gds = sortByOrder(state.guidances.filter(g => isItemOnDate(g, dateStr)));
+
       const lines = [header, '', '1. 일과운영'];
-      const evLines = evs.map(e => `- ${e.title}${e.time ? ` (${e.time})` : ''}${e.manager ? ` [${e.manager}]` : ''}`);
+      const evLines = evs.map(e => {
+        const metaParts = [];
+        if (e.time) metaParts.push(e.time);
+        if (Array.isArray(e.grades) && e.grades.length) metaParts.push(e.grades.join(', '));
+        if (e.note) metaParts.push(e.note);
+        const suffix = metaParts.length ? ` (${metaParts.join(', ')})` : '';
+        return `- ${e.title}${suffix}${e.manager ? ` [${e.manager}]` : ''}`;
+      });
       lines.push(...(evLines.length ? evLines : ['- 없음']));
-      lines.push('', '2. 출장·연수');
-      lines.push(...(trips.length ? trips.map(t => `- ${maskNameForViewer(t.name)} (${t.type}${t.time ? `, ${t.time}` : ''})${t.reason ? `: ${t.reason}` : ''}`) : ['- 없음']));
-      lines.push('', '3. 보결');
-      lines.push(...(subs.length ? subs.map(s => `- ${s.period} ${maskNameForViewer(s.teacher)}${s.target ? ` (원담당: ${maskNameForViewer(s.target)})` : ''}`) : ['- 없음']));
-      lines.push('', '4. 전달사항');
+
+      lines.push('', '2. 전달사항');
       const mmLines = memos.map(m => `- ${m.author ? `[${m.author}] ` : ''}${m.content}`);
       lines.push(...(mmLines.length ? mmLines : ['- 없음']));
-      lines.push('', '5. 학생생활지도');
+
+      lines.push('', '3. 학생생활지도');
       const gdLines = gds.map(g => `- ${g.author ? `[${g.author}] ` : ''}${g.content}`);
       lines.push(...(gdLines.length ? gdLines : ['- 없음']));
+
+      lines.push('', '4. 출장·연수');
+      lines.push(...(trips.length ? trips.map(t => `- ${maskNameForViewer(t.name)} (${t.type}${t.time ? `, ${t.time}` : ''})${t.reason ? `: ${t.reason}` : ''}`) : ['- 없음']));
+
+      lines.push('', '5. 보결');
+      lines.push(...(subs.length ? subs.map(s => `- ${s.period} ${maskNameForViewer(s.teacher)}${s.target ? ` (원담당: ${maskNameForViewer(s.target)})` : ''}`) : ['- 없음']));
+
       return lines.join('\n');
     }
     function openCopyPreviewModal() {
@@ -1945,7 +1965,62 @@
     }
     function getSelectedNewsletterEvents() {
       const excluded = new Set(state.newsletterExcludedIds || []);
-      return getNewsletterMonthEvents().filter(ev => !excluded.has(ev.id));
+      const ym = document.getElementById('newsletterMonthInput').value || state.selectedDate.slice(0, 7);
+      const baseRows = getNewsletterMonthEvents()
+        .filter(ev => !excluded.has(ev.id))
+        .map(ev => ({ ...ev, isCustom: false }));
+      const customRows = (state.newsletterCustomRows || [])
+        .filter(r => !r.date || String(r.date).startsWith(ym))
+        .map(r => ({
+          id: r.id,
+          date: r.date || '',
+          title: r.title || '',
+          grades: r.gradesText ? r.gradesText.split(',').map(s => s.trim()).filter(Boolean) : [],
+          gradesText: r.gradesText || '',
+          note: r.note || '',
+          afterId: r.afterId || '',
+          isCustom: true
+        }));
+
+      const merged = [];
+      const placedIds = new Set();
+      // afterId가 지정된 커스텀 행을 해당 행사 바로 뒤에 삽입
+      baseRows.forEach(ev => {
+        merged.push(ev);
+        customRows.forEach(cr => {
+          if (cr.afterId === ev.id) {
+            merged.push(cr);
+            placedIds.add(cr.id);
+          }
+        });
+      });
+      // 맨 앞/지정 위치 없는 커스텀 행을 날짜순 또는 하단에 추가
+      customRows.forEach(cr => {
+        if (placedIds.has(cr.id)) return;
+        if (!cr.afterId && cr.date) {
+          const insertIdx = merged.findIndex(item => item.date && item.date > cr.date);
+          if (insertIdx >= 0) merged.splice(insertIdx, 0, cr);
+          else merged.push(cr);
+        } else {
+          merged.push(cr);
+        }
+      });
+      return merged;
+    }
+    function addNewsletterBlankRow(afterId = '', defaultDate = '') {
+      const ym = document.getElementById('newsletterMonthInput').value || state.selectedDate.slice(0, 7);
+      const fallbackDate = defaultDate || (state.selectedDate.startsWith(ym) ? state.selectedDate : `${ym}-01`);
+      state.newsletterCustomRows = state.newsletterCustomRows || [];
+      state.newsletterCustomRows.push({
+        id: uid('nlc'),
+        date: fallbackDate,
+        title: '',
+        gradesText: '',
+        note: '',
+        afterId: afterId || ''
+      });
+      saveLocalData();
+      renderNewsletterSheet();
     }
     function renderNewsletterSelectionList() {
       const listEl = document.getElementById('newsletterEventSelectList');
@@ -1953,25 +2028,53 @@
       if (!listEl || !badgeEl) return;
       const allRows = getNewsletterMonthEvents();
       const excluded = new Set(state.newsletterExcludedIds || []);
+      const ym = document.getElementById('newsletterMonthInput').value || state.selectedDate.slice(0, 7);
+      const customRows = (state.newsletterCustomRows || []).filter(r => !r.date || String(r.date).startsWith(ym));
       const selectedCount = allRows.filter(ev => !excluded.has(ev.id)).length;
-      badgeEl.textContent = `${selectedCount} / ${allRows.length}건 선택`;
-      if (!allRows.length) {
-        listEl.innerHTML = '<div class="text-[11px] text-slate-400 text-center py-2">해당 월에 등록된 교육활동이 없습니다.</div>';
+      badgeEl.textContent = `${selectedCount} / ${allRows.length}건 선택${customRows.length ? ` · 추가 ${customRows.length}행` : ''}`;
+      if (!allRows.length && !customRows.length) {
+        listEl.innerHTML = '<div class="text-[11px] text-slate-400 text-center py-2">해당 월에 등록된 교육활동이 없습니다. [+ 빈칸 추가]로 직접 입력할 수 있습니다.</div>';
         return;
       }
-      listEl.innerHTML = allRows.map(ev => {
+      const renderCustomRowEditor = (cr) => `
+        <div class="p-2 rounded-lg bg-emerald-50/60 border border-dashed border-emerald-300 space-y-1.5" data-custom-row="${escapeHtml(cr.id)}">
+          <div class="flex flex-wrap items-start gap-1.5">
+            <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-bold shrink-0 mt-1">추가 행</span>
+            <input type="date" class="nl-custom-field px-1.5 py-1 text-[11px] bg-white border border-slate-300 rounded shrink-0" data-id="${escapeHtml(cr.id)}" data-field="date" value="${escapeHtml(cr.date || '')}" />
+            <textarea rows="2" class="nl-custom-field flex-1 min-w-[200px] px-2 py-1 text-[11px] bg-white border border-slate-300 rounded leading-relaxed resize-y" data-id="${escapeHtml(cr.id)}" data-field="title" placeholder="주요 행사 및 교육활동 상세 내용 (Enter로 문단 구분 가능)">${escapeHtml(cr.title || '')}</textarea>
+            <button type="button" data-del-nl-custom="${escapeHtml(cr.id)}" class="px-1.5 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[10px] font-bold cursor-pointer shrink-0" title="행 삭제">삭제</button>
+          </div>
+        </div>`;
+
+      const placedIds = new Set();
+      let html = allRows.map(ev => {
         const d = parseDate(ev.date);
         const dayTxt = `${d.getMonth() + 1}/${d.getDate()}(${WEEKDAYS_KO[d.getDay()]})`;
         const checked = !excluded.has(ev.id);
-        return `
-          <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-300 text-xs cursor-pointer">
-            <input type="checkbox" class="newsletter-event-chk rounded border-slate-300 text-emerald-600" data-ev-id="${escapeHtml(ev.id)}" ${checked ? 'checked' : ''} />
-            <span class="text-[11px] font-bold text-slate-500 shrink-0">${escapeHtml(dayTxt)}</span>
-            <span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-bold shrink-0">${escapeHtml(ev.category || '기타')}</span>
-            <span class="font-semibold text-slate-800 truncate">${escapeHtml(ev.title)}</span>
-            ${ev.grades?.length ? `<span class="text-[10px] text-slate-400 ml-auto shrink-0">${escapeHtml(ev.grades.join(','))}</span>` : ''}
-          </label>`;
+        let chunk = `
+          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-300 text-xs">
+            <label class="flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
+              <input type="checkbox" class="newsletter-event-chk rounded border-slate-300 text-emerald-600" data-ev-id="${escapeHtml(ev.id)}" ${checked ? 'checked' : ''} />
+              <span class="text-[11px] font-bold text-slate-500 shrink-0">${escapeHtml(dayTxt)}</span>
+              <span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-bold shrink-0">${escapeHtml(ev.category || '기타')}</span>
+              <span class="font-semibold text-slate-800 truncate">${escapeHtml(ev.title)}</span>
+              ${ev.grades?.length ? `<span class="text-[10px] text-slate-400 ml-auto shrink-0">${escapeHtml(ev.grades.join(','))}</span>` : ''}
+            </label>
+            <button type="button" data-add-nl-after="${escapeHtml(ev.id)}" data-after-date="${escapeHtml(ev.date)}" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-bold shrink-0 cursor-pointer" title="이 행 아래에 빈칸 추가">+ 빈칸</button>
+          </div>`;
+        customRows.forEach(cr => {
+          if (cr.afterId === ev.id) {
+            chunk += renderCustomRowEditor(cr);
+            placedIds.add(cr.id);
+          }
+        });
+        return chunk;
       }).join('');
+
+      customRows.forEach(cr => {
+        if (!placedIds.has(cr.id)) html += renderCustomRowEditor(cr);
+      });
+      listEl.innerHTML = html;
     }
     function getNewsletterFormData() {
       const ym = document.getElementById('newsletterMonthInput').value || state.selectedDate.slice(0, 7);
@@ -1984,17 +2087,52 @@
       const docTitle = customTitle || `${yy}년 ${Number(mm)}월 교육활동지원계획`;
       return { ym, issue, dept, docTitle, greeting, footer };
     }
+    function getNewsletterRowDayLabel(dateStr) {
+      if (!dateStr) return '';
+      const d = parseDate(dateStr);
+      return `${d.getMonth() + 1}/${d.getDate()}(${WEEKDAYS_KO[d.getDay()]})`;
+    }
+    function renderNewsletterPreviewTableBody(rows) {
+      if (!rows.length) {
+        return '<tr><td colspan="4" class="nl-td nl-center nl-empty">선택된 학부모 공지 일정이 없습니다.</td></tr>';
+      }
+      const htmlRows = [];
+      let i = 0;
+      while (i < rows.length) {
+        const curKey = rows[i].date || '';
+        let span = 1;
+        if (curKey) {
+          while (i + span < rows.length && (rows[i + span].date || '') === curKey) {
+            span++;
+          }
+        }
+        const dayTxt = getNewsletterRowDayLabel(curKey);
+        for (let k = 0; k < span; k++) {
+          const ev = rows[i + k];
+          const dateCell = k === 0
+            ? `<td class="nl-td nl-center"${span > 1 ? ` rowspan="${span}"` : ''}>${escapeHtml(dayTxt)}</td>`
+            : '';
+          if (ev.isCustom) {
+            htmlRows.push(`<tr>${dateCell}<td colspan="3" class="nl-td nl-td-custom">${escapeHtml(ev.title || '')}</td></tr>`);
+          } else {
+            const gradeTxt = (ev.grades || []).join(', ') || '전교생';
+            const noteTxt = ev.note || ev.time || '';
+            htmlRows.push(`<tr>${dateCell}<td class="nl-td nl-strong">${escapeHtml(ev.title || '')}</td><td class="nl-td nl-center">${escapeHtml(gradeTxt)}</td><td class="nl-td">${escapeHtml(noteTxt)}</td></tr>`);
+          }
+        }
+        i += span;
+      }
+      return htmlRows.join('');
+    }
     function renderNewsletterSheet() {
-      renderNewsletterSelectionList();
+      const activeEl = document.activeElement;
+      const shouldPreserveFocus = activeEl && activeEl.classList && activeEl.classList.contains('nl-custom-field');
+      if (!shouldPreserveFocus) {
+        renderNewsletterSelectionList();
+      }
       const { issue, dept, docTitle, greeting, footer } = getNewsletterFormData();
       const rows = getSelectedNewsletterEvents();
-      const trs = rows.length
-        ? rows.map(ev => {
-            const d = parseDate(ev.date);
-            const dayTxt = `${d.getMonth() + 1}/${d.getDate()}(${WEEKDAYS_KO[d.getDay()]})`;
-            return `<tr><td class="nl-td nl-center">${escapeHtml(dayTxt)}</td><td class="nl-td nl-strong">${escapeHtml(ev.title)}</td><td class="nl-td nl-center">${escapeHtml((ev.grades || []).join(', ') || '전교생')}</td><td class="nl-td">${escapeHtml(ev.note || ev.time || '')}</td></tr>`;
-          }).join('')
-        : '<tr><td colspan="4" class="nl-td nl-center nl-empty">선택된 학부모 공지 일정이 없습니다.</td></tr>';
+      const trs = renderNewsletterPreviewTableBody(rows);
       document.getElementById('newsletterPreviewSheet').innerHTML = `
         <div class="nl-sheet">
           <div class="nl-meta"><span>${escapeHtml(issue)}</span><span>${escapeHtml(dept)}</span></div>
@@ -2027,6 +2165,7 @@
         .nl-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 16px; font-size: 12px; }
         .nl-th { background: #f1f5f9; border: 1px solid #94a3b8; padding: 7px 8px; text-align: center; font-weight: 700; color: #0f172a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .nl-td { border: 1px solid #94a3b8; padding: 7px 8px; vertical-align: middle; word-break: break-word; color: #0f172a; }
+        .nl-td-custom { background: #fefce8; white-space: pre-line; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .nl-center { text-align: center; }
         .nl-strong { font-weight: 600; }
         .nl-empty { padding: 18px 8px; color: #94a3b8; }
@@ -2106,37 +2245,60 @@
   xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"
   xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"
   office:version="1.2">
-  <office:font-face-decls>
-    <style:font-face style:name="맑은 고딕" style:font-family-generic="swiss" style:font-pitch="variable"/>
-  </office:font-face-decls>
+  <office:styles/>
   <office:automatic-styles>
-    <style:page-layout style:name="pm1">
+    <style:page-layout style:name="Mpm1">
       <style:page-layout-properties fo:page-width="210mm" fo:page-height="297mm" fo:margin-top="15mm" fo:margin-bottom="15mm" fo:margin-left="15mm" fo:margin-right="15mm"/>
     </style:page-layout>
   </office:automatic-styles>
   <office:master-styles>
-    <style:master-page style:name="Standard" style:page-layout-name="pm1"/>
+    <style:master-page style:name="Standard" style:page-layout-name="Mpm1"/>
   </office:master-styles>
 </office:document-styles>`;
         zip.file('styles.xml', stylesXml, { compression: 'DEFLATE', createFolders: false, date: fixedDate });
 
-        const tableRowsXml = rows.length
-          ? rows.map(ev => {
-              const d = parseDate(ev.date);
-              const dayTxt = `${d.getMonth() + 1}/${d.getDate()}(${WEEKDAYS_KO[d.getDay()]})`;
-              const gradeTxt = (ev.grades || []).join(', ') || '전교생';
-              const noteTxt = ev.note || ev.time || '';
-              return `<table:table-row>
-          <table:table-cell table:style-name="CellBody" office:value-type="string"><text:p text:style-name="P_Center">${escapeXml(dayTxt)}</text:p></table:table-cell>
-          <table:table-cell table:style-name="CellBody" office:value-type="string"><text:p text:style-name="P_LeftBold">${escapeXml(ev.title)}</text:p></table:table-cell>
-          <table:table-cell table:style-name="CellBody" office:value-type="string"><text:p text:style-name="P_Center">${escapeXml(gradeTxt)}</text:p></table:table-cell>
-          <table:table-cell table:style-name="CellBody" office:value-type="string"><text:p text:style-name="P_Left">${escapeXml(noteTxt)}</text:p></table:table-cell>
-        </table:table-row>`;
-            }).join('')
-          : `<table:table-row>
+        const tableRowsXml = (() => {
+          if (!rows.length) {
+            return `<table:table-row>
           <table:table-cell table:style-name="CellBody" table:number-columns-spanned="4" office:value-type="string"><text:p text:style-name="P_Empty">선택된 학부모 공지 일정이 없습니다.</text:p></table:table-cell>
           <table:covered-table-cell/><table:covered-table-cell/><table:covered-table-cell/>
         </table:table-row>`;
+          }
+          const xmlRows = [];
+          let i = 0;
+          while (i < rows.length) {
+            const curKey = rows[i].date || '';
+            let span = 1;
+            if (curKey) {
+              while (i + span < rows.length && (rows[i + span].date || '') === curKey) span++;
+            }
+            const dayTxt = getNewsletterRowDayLabel(curKey);
+            for (let k = 0; k < span; k++) {
+              const ev = rows[i + k];
+              const dateCellXml = k === 0
+                ? `<table:table-cell table:style-name="CellBody"${span > 1 ? ` table:number-rows-spanned="${span}"` : ''} office:value-type="string"><text:p text:style-name="P_Center">${escapeXml(dayTxt)}</text:p></table:table-cell>`
+                : `<table:covered-table-cell/>`;
+              if (ev.isCustom) {
+                xmlRows.push(`<table:table-row>
+          ${dateCellXml}
+          <table:table-cell table:style-name="CellBodyCustom" table:number-columns-spanned="3" office:value-type="string">${xmlLinesToParagraphs(ev.title || '', 'P_Left')}</table:table-cell>
+          <table:covered-table-cell/><table:covered-table-cell/>
+        </table:table-row>`);
+              } else {
+                const gradeTxt = (ev.grades || []).join(', ') || '전교생';
+                const noteTxt = ev.note || ev.time || '';
+                xmlRows.push(`<table:table-row>
+          ${dateCellXml}
+          <table:table-cell table:style-name="CellBody" office:value-type="string"><text:p text:style-name="P_LeftBold">${escapeXml(ev.title || '')}</text:p></table:table-cell>
+          <table:table-cell table:style-name="CellBody" office:value-type="string"><text:p text:style-name="P_Center">${escapeXml(gradeTxt)}</text:p></table:table-cell>
+          <table:table-cell table:style-name="CellBody" office:value-type="string"><text:p text:style-name="P_Left">${escapeXml(noteTxt)}</text:p></table:table-cell>
+        </table:table-row>`);
+              }
+            }
+            i += span;
+          }
+          return xmlRows.join('');
+        })();
 
         const contentXml = `<?xml version="1.0" encoding="UTF-8"?>
 <office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
@@ -2162,6 +2324,9 @@
     </style:style>
     <style:style style:name="CellBody" style:family="table-cell">
       <style:table-cell-properties fo:border="0.5pt solid #94a3b8" fo:padding="2mm" style:vertical-align="middle"/>
+    </style:style>
+    <style:style style:name="CellBodyCustom" style:family="table-cell">
+      <style:table-cell-properties fo:background-color="#fefce8" fo:border="0.5pt solid #94a3b8" fo:padding="2mm" style:vertical-align="middle"/>
     </style:style>
     <style:style style:name="P_MetaLeft" style:family="paragraph">
       <style:paragraph-properties fo:text-align="start" fo:margin-bottom="2mm"/>
@@ -3486,6 +3651,21 @@
         if (chk.checked) set.delete(evId);
         else set.add(evId);
         state.newsletterExcludedIds = Array.from(set);
+        saveLocalData();
+        renderNewsletterSheet();
+      });
+      document.getElementById('btnNewsletterSelectAll').addEventListener('click', () => {
+        const monthIds = new Set(getNewsletterMonthEvents().map(ev => ev.id));
+        state.newsletterExcludedIds = (state.newsletterExcludedIds || []).filter(id => !monthIds.has(id));
+        saveLocalData();
+        renderNewsletterSheet();
+      });
+      document.getElementById('btnNewsletterDeselectAll').addEventListener('click', () => {
+        const monthIds = getNewsletterMonthEvents().map(ev => ev.id);
+        const set = new Set(state.newsletterExcludedIds || []);
+        monthIds.forEach(id => set.add(id));
+        state.newsletterExcludedIds = Array.from(set);
+        saveLocalData();
         renderNewsletterSheet();
       });
       document.getElementById('btnNewsletterSelectAll').addEventListener('click', () => {
@@ -3498,6 +3678,31 @@
         const set = new Set(state.newsletterExcludedIds || []);
         monthIds.forEach(id => set.add(id));
         state.newsletterExcludedIds = Array.from(set);
+        renderNewsletterSheet();
+      });
+      document.getElementById('btnNewsletterAddBlank').addEventListener('click', () => {
+        addNewsletterBlankRow('', '');
+      });
+      document.getElementById('newsletterEventSelectList').addEventListener('click', e => {
+        const addBtn = e.target.closest('[data-add-nl-after]');
+        if (addBtn) {
+          addNewsletterBlankRow(addBtn.dataset.addNlAfter, addBtn.dataset.afterDate);
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-nl-custom]');
+        if (delBtn) {
+          state.newsletterCustomRows = (state.newsletterCustomRows || []).filter(r => r.id !== delBtn.dataset.delNlCustom);
+          saveLocalData();
+          renderNewsletterSheet();
+        }
+      });
+      document.getElementById('newsletterEventSelectList').addEventListener('input', e => {
+        const fieldEl = e.target.closest('.nl-custom-field');
+        if (!fieldEl) return;
+        const target = (state.newsletterCustomRows || []).find(r => r.id === fieldEl.dataset.id);
+        if (!target) return;
+        target[fieldEl.dataset.field] = fieldEl.value;
+        saveLocalData();
         renderNewsletterSheet();
       });
       document.getElementById('btnPrintNewsletter').addEventListener('click', printNewsletter);
