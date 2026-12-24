@@ -2038,6 +2038,9 @@
           return;
         } catch (err) {
           console.warn('짧은 링크 저장 실패(기본 링크로 전환):', err);
+          if (err?.code === 'permission-denied') {
+            showToast('Firestore school_log_shares 권한이 없어 긴 링크로 생성됩니다.', 'warning');
+          }
         }
       }
 
@@ -2046,7 +2049,12 @@
         const payload = JSON.stringify({ date: state.selectedDate, text });
         const url = `${base}#reportData=${encodeBase64Url(payload)}`;
         document.getElementById('reportShareUrlInput').value = url;
-        copyTextFallback(url, '공유 링크가 생성·복사되었습니다.');
+        copyTextFallback(
+          url,
+          isSandboxPreview()
+            ? '미리보기 환경에서는 긴 링크로 생성됩니다. (배포 시 짧은 링크 자동 적용)'
+            : '공유 링크가 생성·복사되었습니다.'
+        );
       } catch (_) {
         showToast('공유 링크 생성 중 오류가 발생했습니다.', 'error');
       } finally {
